@@ -14,7 +14,7 @@ import FeesDegreeSection from './components/FeesDegreeSection';
 import SupportSection from './components/SupportSection';
 import AdminDashboardSection from './components/AdminDashboardSection';
 import { ScrollProgressBar } from './components/MotionPrimitives';
-import { RietHeaderLockup, RietLogoIntroOverlay, pickRandomClip } from './components/RietCrestLogo';
+import { RietHeaderLockup, RietLogoIntroOverlay } from './components/RietCrestLogo';
 
 const TABS = [
   { id: 'home', label: 'Campus Home', icon: Home },
@@ -29,7 +29,6 @@ const TABS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
-  const [tabClipClass, setTabClipClass] = useState('clip-iris');
   const [user, setUser] = useState(() => getStoredUser());
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showIntroOverlay, setShowIntroOverlay] = useState(() => !sessionStorage.getItem('riet_intro_seen'));
@@ -40,8 +39,8 @@ export default function App() {
   }
 
   function navigateWithClip(tabId) {
-    setTabClipClass((prev) => pickRandomClip(prev));
     setActiveTab(tabId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   const [departments, setDepartments] = useState([]);
@@ -172,9 +171,9 @@ export default function App() {
         </div>
       )}
 
-      {/* Active Section Viewport with Choreographed Stage Entrance */}
+      {/* Active Section Viewport with Apple Focus Reveal */}
       <main className="container main-content">
-        <div key={activeTab} className={`tab-stage ${tabClipClass}`}>
+        <div key={activeTab} className="tab-stage">
           {activeTab === 'home' && (
             <HomeSection
               notices={notices}
