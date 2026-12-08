@@ -112,7 +112,7 @@ const STUDENT_LIFE_GALLERY = [
   },
 ];
 
-export default function ScrollStoryHome({ programs, departments, notices, events, onNavigate }) {
+export default function ScrollStoryHome({ programs, departments, notices, events, sweepKey = 1, onNavigate }) {
   const [inquiry, setInquiry] = useState({
     fullName: '',
     nationality: 'India',
@@ -214,7 +214,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
         </div>
         <div className="container">
           <p className="eyebrow">Bhankrota · Ajmer Road · Jaipur · Est. 2000</p>
-          <h1 className="sweep">
+          <h1 className="sweep" key={`sweep-${sweepKey}`}>
             <span className="line" data-text="RIET Jaipur">RIET Jaipur</span>
           </h1>
           <p className="muted-copy" style={{ marginTop: '1rem' }}>

@@ -10,7 +10,7 @@ import CampusNoticesEventsSection from './components/CampusNoticesEventsSection'
 import FeesDegreeSection from './components/FeesDegreeSection';
 import SupportSection from './components/SupportSection';
 import AdminDashboardSection from './components/AdminDashboardSection';
-import { RietHeaderLockup, RietLogoIntroOverlay } from './components/RietCrestLogo';
+import { RietHeaderLockup, RietVideoIntro } from './components/RietCrestLogo';
 
 const TABS = [
   { id: 'home', label: 'Overview' },
@@ -27,7 +27,9 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [user, setUser] = useState(() => getStoredUser());
   const [showAuthModal, setShowAuthModal] = useState(false);
-  const [showIntroOverlay, setShowIntroOverlay] = useState(() => !sessionStorage.getItem('riet_intro_seen'));
+  const [introOpen, setIntroOpen] = useState(() => !sessionStorage.getItem('riet_video_intro_seen'));
+  const [introExiting, setIntroExiting] = useState(false);
+  const [sweepKey, setSweepKey] = useState(1);
 
   const [departments, setDepartments] = useState([]);
   const [programs, setPrograms] = useState([]);
@@ -35,9 +37,20 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [placementOverview, setPlacementOverview] = useState(null);
 
-  function closeIntro() {
-    sessionStorage.setItem('riet_intro_seen', '1');
-    setShowIntroOverlay(false);
+  function beginIntroExit() {
+    setIntroExiting(true);
+    setSweepKey((k) => k + 1);
+  }
+
+  function finishIntro() {
+    sessionStorage.setItem('riet_video_intro_seen', '1');
+    setIntroOpen(false);
+    setIntroExiting(false);
+  }
+
+  function replayVideoIntro() {
+    setIntroExiting(false);
+    setIntroOpen(true);
   }
 
   function navigateTo(tabId) {
@@ -79,15 +92,19 @@ export default function App() {
     if (activeTab === 'admin') setActiveTab('home');
   }
 
+  const siteBlurred = introOpen && !introExiting;
+
   return (
     <div>
-      {/* Sticky Minimal Frosted Navigation — Admissions reachable at all times */}
-      <header className="site-header">
-        <div className="header-inner">
-          <RietHeaderLockup
-            onNavigateHome={() => navigateTo('home')}
-            onReplayIntro={() => setShowIntroOverlay(true)}
-          />
+      {/* Entire Website Shell: blurs in slowly while the opening video blurs out */}
+      <div className={`site-blur-shell ${siteBlurred ? 'is-blurred-behind' : 'is-focused'}`}>
+        {/* Sticky Minimal Frosted Navigation — Admissions reachable at all times */}
+        <header className="site-header">
+          <div className="header-inner">
+            <RietHeaderLockup
+              onNavigateHome={() => navigateTo('home')}
+              onReplayIntro={replayVideoIntro}
+            />
 
           <nav className="nav-links" aria-label="Primary sections">
             {TABS.map((t) => (
@@ -129,6 +146,7 @@ export default function App() {
             departments={departments}
             notices={notices}
             events={events}
+            sweepKey={sweepKey}
             onNavigate={navigateTo}
           />
         </main>
@@ -195,8 +213,14 @@ export default function App() {
           departments={departments}
         />
       )}
+      </div>
 
-      <RietLogoIntroOverlay open={showIntroOverlay} onClose={closeIntro} />
+      <RietVideoIntro
+        open={introOpen}
+        exiting={introExiting}
+        onBeginExit={beginIntroExit}
+        onFinish={finishIntro}
+      />
     </div>
   );
 }

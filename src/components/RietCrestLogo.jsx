@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 
 const CLIP_VARIANTS = [
@@ -44,7 +44,7 @@ function buildGearPath(cx, cy, outerR, innerR, teeth = 20) {
  * Animation: Circular iris clip-path expands from the center while the 20-tooth gear ring
  * rotates into lock position, rendered in monochrome #161617 / #f5f5f7 to match DESIGN.md.
  */
-export function RietGearCrest({ size = 44, animateKey = 0 }) {
+export function RietGearCrest({ size = 42, animateKey = 0 }) {
   const gearPath = useMemo(() => buildGearPath(100, 100, 96, 85, 20), []);
   const uid = `riet-${animateKey}`;
 
@@ -128,7 +128,7 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
   }
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
       <div
         className="riet-lockup"
         onClick={() => {
@@ -137,7 +137,7 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
         }}
         title="Click to return Home & replay RIET crest reveal"
       >
-        <RietGearCrest size={42} animateKey={playId} />
+        <RietGearCrest size={40} animateKey={playId} />
         <div className="riet-spell-wordmark" key={`word-${playId}`} aria-label="RIET">
           {RIET_LETTERS.map((ch, idx) => (
             <span
@@ -158,7 +158,7 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
           replay();
           onReplayIntro?.();
         }}
-        title="Play circular iris & letter spell reveal"
+        title="Play RIET intro video & blur-in transition"
       >
         <Play size={11} /> Intro
       </button>
@@ -167,48 +167,111 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
 }
 
 /**
- * Opening sequence overlay: opens the circular gear aperture first,
- * then spells R -> I -> E -> T letter by letter with randomized clip-path wipes.
+ * Startup Video Intro Overlay:
+ * - Plays /media/riet-intro.mp4 muted & inline across desktop, laptop, tablet, and mobile.
+ * - Keeps the 16:9 circular crest centered while feathering the bottom-right corner & edges
+ *   into #000 so the Gemini AI watermark is completely hidden across all screen sizes.
+ * - Sets playbackRate = 0.8x and triggers a slow 1.6s blur-out of the video paired with a
+ *   simultaneous blur-in of the entire website behind it.
  */
-export function RietLogoIntroOverlay({ open, onClose }) {
-  const [clips] = useState(() => RIET_LETTERS.map(() => pickRandomClip()));
+export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
+  const videoRef = useRef(null);
+  const exitTimerRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+
+  function triggerExit() {
+    if (exitTimerRef.current) return;
+    onBeginExit();
+    exitTimerRef.current = setTimeout(() => {
+      onFinish();
+    }, 1650);
+  }
 
   useEffect(() => {
-    if (!open) return;
-    const t = setTimeout(onClose, 2800);
-    return () => clearTimeout(t);
-  }, [open, onClose]);
+    if (!open) {
+      if (exitTimerRef.current) {
+        clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
+      }
+      setProgress(0);
+      return;
+    }
+
+    // Immediately skip overlay when user prefers reduced motion
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+      onBeginExit();
+      onFinish();
+      return;
+    }
+
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    vid.currentTime = 0;
+    vid.playbackRate = 0.8;
+    const playPromise = vid.play();
+    if (playPromise?.catch) {
+      playPromise.catch(() => {
+        // If browser blocks autoplay, gracefully blur-reveal website right away
+        triggerExit();
+      });
+    }
+
+    return () => {
+      if (exitTimerRef.current) {
+        clearTimeout(exitTimerRef.current);
+        exitTimerRef.current = null;
+      }
+    };
+  }, [open]);
 
   if (!open) return null;
 
+  function handleTimeUpdate() {
+    const vid = videoRef.current;
+    if (!vid || !vid.duration) return;
+    setProgress(Math.min(100, (vid.currentTime / vid.duration) * 100));
+    // Begin slow blur-out during the golden spark bloom near the end of the video
+    if (vid.currentTime >= vid.duration - 1.45) {
+      triggerExit();
+    }
+  }
+
   return (
-    <div className="riet-intro-overlay" onClick={onClose}>
-      <div className="riet-intro-stage" onClick={(e) => e.stopPropagation()}>
-        <div className="riet-intro-crest-wrap">
-          <RietGearCrest size={124} animateKey={99} />
+    <div
+      className={`riet-video-overlay ${exiting ? 'is-exiting' : ''}`}
+      aria-label="RIET Jaipur opening sequence"
+    >
+      <div className="riet-video-stage">
+        <div className="riet-video-frame">
+          <video
+            ref={videoRef}
+            className="riet-intro-video"
+            src="/media/riet-intro.mp4"
+            muted
+            playsInline
+            autoPlay
+            preload="auto"
+            disablePictureInPicture
+            onLoadedMetadata={() => {
+              if (videoRef.current) videoRef.current.playbackRate = 0.8;
+            }}
+            onTimeUpdate={handleTimeUpdate}
+            onEnded={triggerExit}
+            onError={triggerExit}
+          />
+          {/* Corner & outer vignette mask hides the bottom-right AI watermark seamlessly on all devices */}
+          <div className="riet-video-watermark-mask" aria-hidden="true" />
         </div>
+      </div>
 
-        <div className="riet-intro-spell-row" aria-label="RIET">
-          {RIET_LETTERS.map((ch, i) => (
-            <span
-              key={ch}
-              className={`riet-intro-letter ${clips[i]}`}
-              style={{ animationDelay: `${480 + i * 160}ms` }}
-            >
-              {ch}
-            </span>
-          ))}
+      <div className="riet-video-controls">
+        <div className="riet-video-progress-track" aria-hidden="true">
+          <div className="riet-video-progress-fill" style={{ width: `${progress}%` }} />
         </div>
-
-        <div className="riet-intro-sub">
-          RAJASTHAN INSTITUTE OF ENGINEERING &amp; TECHNOLOGY · JAIPUR
-        </div>
-
-        <div style={{ marginTop: '1.5rem' }}>
-          <button type="button" className="btn btn-sm" onClick={onClose}>
-            Enter Campus
-          </button>
-        </div>
+        <button type="button" className="btn btn-sm" onClick={triggerExit}>
+          Skip Intro →
+        </button>
       </div>
     </div>
   );
