@@ -87,10 +87,34 @@ const STUDENT_LIFE_GALLERY = [
     body: 'Faculty, leadership, and student organizers kicking off RIET’s annual sports and cultural meet.',
   },
   {
+    src: '/images/rajasthan/01-jaipur-hawa-mahal.jpg',
+    alt: 'Hawa Mahal sandstone jharokha architecture in Jaipur',
+    title: 'Jaipur Heritage.',
+    body: 'Located in the Pink City — sandstone craft, geometry, and centuries of Rajasthani engineering.',
+  },
+  {
     src: '/images/campus/04-riet-falcon-2k25-highlight.webp',
     alt: 'Annual sports event Falcon 2K25 stage at RIET Jaipur',
     title: 'Annual Sports Conclave.',
     body: 'Inter-department cricket league, athletics, and campus esports competitions.',
+  },
+  {
+    src: '/images/rajasthan/03-jaipur-patrika-gate.jpg',
+    alt: 'Patrika Gate painted arches in Jaipur',
+    title: 'Rajasthani Architecture & Art.',
+    body: 'Traditional painted arches and urban design heritage inspiring B.Arch and Design students.',
+  },
+  {
+    src: '/images/rajasthan/07-rajasthan-folk-music-culture.jpg',
+    alt: 'Rajasthani traditional folk sarangi musician',
+    title: 'Folk Music & Culture.',
+    body: 'Celebrating Rajasthan’s living musical traditions alongside campus cultural festivals.',
+  },
+  {
+    src: '/images/rajasthan/05-jaipur-city-palace-gate.jpg',
+    alt: 'Peacock Gate at City Palace Jaipur',
+    title: 'Artistry of Jaipur.',
+    body: 'Intricate craftsmanship and cultural pride rooted across Jaipur and Rajasthan.',
   },
   {
     src: '/images/campus/03-riet-falcon-2k25-crowd.webp',
@@ -201,32 +225,37 @@ export default function ScrollStoryHome({ programs, departments, notices, events
 
   return (
     <div>
-      {/* 1. HERO: "RIET Jaipur", one-line tagline, full-screen campus photo */}
-      <section className="story-hero container">
-        <p className="eyebrow">Bhankrota · Ajmer Road · Jaipur · Est. 2000</p>
-        <h1 className="sweep">
-          <span className="line" data-text="RIET Jaipur">RIET Jaipur</span>
-        </h1>
-        <p className="muted-copy" style={{ marginTop: '1rem' }}>
-          <strong>Rajasthan Institute of Engineering and Technology</strong> — AICTE approved and affiliated to Rajasthan Technical University, Kota.
-        </p>
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.75rem' }}>
-          <button type="button" className="btn btn-primary" onClick={() => onNavigate('admissions')}>
-            Apply for Admissions
-          </button>
-          <button type="button" className="btn" onClick={() => onNavigate('academics')}>
-            Explore Programmes
-          </button>
-          <button type="button" className="btn" onClick={() => onNavigate('fees')}>
-            Fees &amp; Degree Portal
-          </button>
+      {/* 1. HERO: "RIET Jaipur", one-line tagline, full-screen campus photo + subtle Hawa Mahal heritage backdrop */}
+      <section className="story-hero heritage-band">
+        <div className="heritage-bg heritage-bg--hero" aria-hidden="true">
+          <img src="/images/rajasthan/01-jaipur-hawa-mahal.jpg" alt="" />
         </div>
+        <div className="container">
+          <p className="eyebrow">Bhankrota · Ajmer Road · Jaipur · Est. 2000</p>
+          <h1 className="sweep">
+            <span className="line" data-text="RIET Jaipur">RIET Jaipur</span>
+          </h1>
+          <p className="muted-copy" style={{ marginTop: '1rem' }}>
+            <strong>Rajasthan Institute of Engineering and Technology</strong> — AICTE approved and affiliated to Rajasthan Technical University, Kota.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: '1.75rem' }}>
+            <button type="button" className="btn btn-primary" onClick={() => onNavigate('admissions')}>
+              Apply for Admissions
+            </button>
+            <button type="button" className="btn" onClick={() => onNavigate('academics')}>
+              Explore Programmes
+            </button>
+            <button type="button" className="btn" onClick={() => onNavigate('fees')}>
+              Fees &amp; Degree Portal
+            </button>
+          </div>
 
-        <div className="story-hero-media">
-          <img
-            src="/images/campus/10-riet-campus-building.png"
-            alt="RIET Jaipur main academic building"
-          />
+          <div className="story-hero-media">
+            <img
+              src="/images/campus/10-riet-campus-building.png"
+              alt="RIET Jaipur main academic building"
+            />
+          </div>
         </div>
       </section>
 
@@ -265,10 +294,14 @@ export default function ScrollStoryHome({ programs, departments, notices, events
         </div>
       </section>
 
-      {/* 4. PROGRAMMES: Feature blocks + 50-word .light intro */}
-      <section className="story-section container">
-        <p className="eyebrow reveal">Programmes</p>
-        <h2 className="headline reveal">Four academic levels from undergraduate to doctoral.</h2>
+      {/* 4. PROGRAMMES: Feature blocks + 50-word .light intro + subtle Patrika Gate backdrop */}
+      <section className="story-section heritage-band">
+        <div className="heritage-bg heritage-bg--subtle" aria-hidden="true">
+          <img src="/images/rajasthan/03-jaipur-patrika-gate.jpg" alt="" loading="lazy" />
+        </div>
+        <div className="container">
+          <p className="eyebrow reveal">Programmes</p>
+          <h2 className="headline reveal">Four academic levels from undergraduate to doctoral.</h2>
 
         <div className="story-intro-wrap">
           <LightParagraph
@@ -289,10 +322,11 @@ export default function ScrollStoryHome({ programs, departments, notices, events
           ))}
         </div>
 
-        <div style={{ marginTop: '2rem' }}>
-          <button type="button" className="btn" onClick={() => onNavigate('academics')}>
-            View All {departments.length} Departments &amp; Lab Manuals
-          </button>
+          <div style={{ marginTop: '2rem' }}>
+            <button type="button" className="btn" onClick={() => onNavigate('academics')}>
+              View All {departments.length} Departments &amp; Lab Manuals
+            </button>
+          </div>
         </div>
       </section>
 
@@ -320,10 +354,14 @@ export default function ScrollStoryHome({ programs, departments, notices, events
         </div>
       </section>
 
-      {/* 6. PLACEMENTS: Stat callouts with explicit footnote citations */}
-      <section className="story-section container">
-        <p className="eyebrow reveal">Placements</p>
-        <h2 className="headline reveal">Training and campus drives for every graduating batch.</h2>
+      {/* 6. PLACEMENTS: Stat callouts with explicit footnote citations + subtle Amer Fort backdrop */}
+      <section className="story-section heritage-band">
+        <div className="heritage-bg heritage-bg--subtle" aria-hidden="true">
+          <img src="/images/rajasthan/02-jaipur-amber-fort.jpg" alt="" loading="lazy" />
+        </div>
+        <div className="container">
+          <p className="eyebrow reveal">Placements</p>
+          <h2 className="headline reveal">Training and campus drives for every graduating batch.</h2>
 
         <div className="story-intro-wrap">
           <LightParagraph
@@ -359,8 +397,9 @@ export default function ScrollStoryHome({ programs, departments, notices, events
           </button>
         </div>
 
-        <div className="footnotes">
-          <div><sup>1–4</sup> Figures published directly on rietjaipur.ac.in/admission-form/ (retrieved Dec 2026). Batch year breakdown: [NEEDS DATA: audited NIRF/T&amp;P batch-wise placement report].</div>
+          <div className="footnotes">
+            <div><sup>1–4</sup> Figures published directly on rietjaipur.ac.in/admission-form/ (retrieved Dec 2026). Batch year breakdown: [NEEDS DATA: audited NIRF/T&amp;P batch-wise placement report].</div>
+          </div>
         </div>
       </section>
 
@@ -425,10 +464,14 @@ export default function ScrollStoryHome({ programs, departments, notices, events
         </div>
       </section>
 
-      {/* 9. ADMISSIONS: Dates, fees, apply link, contact + working inquiry form */}
-      <section id="admissions-anchor" className="story-section container">
-        <p className="eyebrow reveal">Admissions</p>
-        <h2 className="headline reveal">REAP Code 1025. Direct &amp; counselling entry.</h2>
+      {/* 9. ADMISSIONS: Dates, fees, apply link, contact + subtle Jal Mahal dusk backdrop */}
+      <section id="admissions-anchor" className="story-section heritage-band">
+        <div className="heritage-bg heritage-bg--subtle" aria-hidden="true">
+          <img src="/images/rajasthan/04-jaipur-jal-mahal.jpg" alt="" loading="lazy" />
+        </div>
+        <div className="container">
+          <p className="eyebrow reveal">Admissions</p>
+          <h2 className="headline reveal">REAP Code 1025. Direct &amp; counselling entry.</h2>
 
         <div className="grid grid-2" style={{ marginTop: '2.5rem', alignItems: 'start' }}>
           <div className="surface-block reveal">
@@ -508,6 +551,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
               </button>
             </form>
           </div>
+        </div>
         </div>
       </section>
     </div>

@@ -298,6 +298,48 @@ label.field-label {
 .bar-fill { height: 100%; background: var(--accent); }
 
 /* ============================================================================
+   SUBTLE RAJASTHAN HERITAGE BACKGROUND BLENDING
+   Seamlessly fades architectural/cultural photos into #000 with zero harsh edges
+   ============================================================================ */
+.heritage-band {
+  position: relative;
+  isolation: isolate;
+}
+.heritage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.heritage-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.2;
+  filter: grayscale(62%) contrast(1.12) brightness(0.68);
+  -webkit-mask-image:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.9) 74%, transparent 100%),
+    radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.9) 74%, transparent 100%),
+    radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+  mask-composite: intersect;
+}
+.heritage-bg--hero img {
+  opacity: 0.24;
+  object-position: center 22%;
+  filter: grayscale(55%) contrast(1.15) brightness(0.64);
+}
+.heritage-bg--subtle img {
+  opacity: 0.14;
+  filter: grayscale(78%) contrast(1.1) brightness(0.62);
+}
+
+/* ============================================================================
    9-SECTION SCROLL STORY LAYOUT & MOTION (DESIGN.md SECTIONS 4 & 5)
    ============================================================================ */
 .story-section {
