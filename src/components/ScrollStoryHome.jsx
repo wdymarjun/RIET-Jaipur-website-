@@ -87,46 +87,10 @@ const STUDENT_LIFE_GALLERY = [
     body: 'Faculty, leadership, and student organizers kicking off RIET’s annual sports and cultural meet.',
   },
   {
-    src: '/images/rajasthan/10-rajasthan-pushkar-camels.jpg',
-    alt: 'Pushkar Camel Fair heritage in Rajasthan',
-    title: 'Camels & Living Rajasthan.',
-    body: 'Iconic desert caravans, Pushkar traditions, and golden sandstone horizons across Rajasthan.',
-  },
-  {
-    src: '/images/rajasthan/01-jaipur-hawa-mahal.jpg',
-    alt: 'Hawa Mahal sandstone jharokha architecture in Jaipur',
-    title: 'Jaipur Heritage.',
-    body: 'Located in the Pink City — sandstone craft, geometry, and centuries of Rajasthani engineering.',
-  },
-  {
-    src: '/images/rajasthan/09-rajasthan-camel-dunes.jpg',
-    alt: 'Traditional camel safari in Rajasthan',
-    title: 'Desert Camel Trails.',
-    body: 'Warm golden-hour camel trails connecting Rajasthan’s cultural identity with campus life.',
-  },
-  {
     src: '/images/campus/04-riet-falcon-2k25-highlight.webp',
     alt: 'Annual sports event Falcon 2K25 stage at RIET Jaipur',
     title: 'Annual Sports Conclave.',
     body: 'Inter-department cricket league, athletics, and campus esports competitions.',
-  },
-  {
-    src: '/images/rajasthan/03-jaipur-patrika-gate.jpg',
-    alt: 'Patrika Gate painted arches in Jaipur',
-    title: 'Rajasthani Architecture & Art.',
-    body: 'Traditional painted arches and urban design heritage inspiring B.Arch and Design students.',
-  },
-  {
-    src: '/images/rajasthan/07-rajasthan-folk-music-culture.jpg',
-    alt: 'Rajasthani traditional folk sarangi musician',
-    title: 'Folk Music & Culture.',
-    body: 'Celebrating Rajasthan’s living musical traditions alongside campus cultural festivals.',
-  },
-  {
-    src: '/images/rajasthan/05-jaipur-city-palace-gate.jpg',
-    alt: 'Peacock Gate at City Palace Jaipur',
-    title: 'Artistry of Jaipur.',
-    body: 'Intricate craftsmanship and cultural pride rooted across Jaipur and Rajasthan.',
   },
   {
     src: '/images/campus/03-riet-falcon-2k25-crowd.webp',
@@ -139,6 +103,12 @@ const STUDENT_LIFE_GALLERY = [
     alt: 'RIET Jaipur campus sports pool, library and labs',
     title: 'Life Beyond Lectures.',
     body: 'Swimming complex, basketball courts, central library, and student study lounges.',
+  },
+  {
+    src: '/images/campus/09-riet-campus-hackathon.jpg',
+    alt: 'Students collaborating at national hackathon at RIET Jaipur',
+    title: 'Innovation & Hackathons.',
+    body: '24-hour student coding sprints and Rank 1 recognition at SoftTech-HACK.',
   },
 ];
 

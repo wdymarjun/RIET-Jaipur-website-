@@ -109,21 +109,24 @@ body {
 .header-inner {
   max-width: var(--wide);
   margin: 0 auto;
-  padding: 0.75rem 1.5rem;
+  padding: 0.65rem 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+}
+@media (max-width: 1040px) {
+  .header-inner { flex-wrap: wrap; }
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.15rem;
   overflow-x: auto;
   max-width: 100%;
-  padding: 0.25rem 0;
+  padding: 0.2rem 0;
 }
 
 .nav-link {
@@ -131,8 +134,8 @@ body {
   color: var(--muted);
   border: 1px solid transparent;
   border-radius: 980px;
-  padding: 0.42rem 0.85rem;
-  font: 500 0.8125rem/1.2 var(--font);
+  padding: 0.38rem 0.72rem;
+  font: 500 0.8rem/1.2 var(--font);
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease;
@@ -298,7 +301,8 @@ label.field-label {
 .bar-fill { height: 100%; background: var(--accent); }
 
 /* ============================================================================
-   LIGHT WARM-ORANGE RAJASTHAN HERITAGE BLENDING (non-gothic, sunlit off-notes)
+   LOW-KEY WARM-ORANGE RAJASTHAN HERITAGE BACKGROUND BLENDING
+   Background photos kept intentionally low so headlines remain crisp
    ============================================================================ */
 .heritage-band {
   position: relative;
@@ -316,9 +320,9 @@ label.field-label {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 85% 70% at 50% 42%,
-    rgba(255, 148, 66, 0.14) 0%,
-    rgba(255, 122, 48, 0.06) 52%,
+    ellipse 80% 65% at 50% 42%,
+    rgba(255, 138, 0, 0.07) 0%,
+    rgba(255, 108, 36, 0.025) 55%,
     transparent 82%
   );
   mix-blend-mode: screen;
@@ -329,37 +333,50 @@ label.field-label {
   object-fit: cover;
   object-position: center;
   display: block;
-  opacity: 0.3;
-  filter: sepia(16%) saturate(1.18) brightness(1.04) contrast(1.02) hue-rotate(-5deg);
+  opacity: 0.11;
+  filter: sepia(20%) saturate(1.15) brightness(0.58) contrast(1.06) hue-rotate(-6deg);
   -webkit-mask-image:
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 22%, rgba(0, 0, 0, 0.92) 76%, transparent 100%),
-    radial-gradient(ellipse 88% 82% at 50% 46%, #000 38%, transparent 100%);
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.9) 74%, transparent 100%),
+    radial-gradient(ellipse 85% 80% at 50% 46%, #000 34%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 22%, rgba(0, 0, 0, 0.92) 76%, transparent 100%),
-    radial-gradient(ellipse 88% 82% at 50% 46%, #000 38%, transparent 100%);
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.9) 74%, transparent 100%),
+    radial-gradient(ellipse 85% 80% at 50% 46%, #000 34%, transparent 100%);
   mask-composite: intersect;
 }
 .heritage-bg--hero img {
-  opacity: 0.34;
-  object-position: center 22%;
-  filter: sepia(18%) saturate(1.2) brightness(1.06) contrast(1.02) hue-rotate(-6deg);
+  opacity: 0.15;
+  object-position: center 24%;
+  filter: sepia(20%) saturate(1.18) brightness(0.6) contrast(1.08) hue-rotate(-6deg);
 }
 .heritage-bg--subtle img {
-  opacity: 0.24;
-  filter: sepia(18%) saturate(1.16) brightness(1.02) hue-rotate(-5deg);
+  opacity: 0.09;
+  filter: sepia(22%) saturate(1.12) brightness(0.52) contrast(1.06) hue-rotate(-6deg);
 }
 
-/* Luminous warm sandstone off-note for foreground photo frames */
-.story-hero-media img,
-.gallery-card-img,
-.feature-block img {
-  filter: sepia(10%) saturate(1.12) brightness(1.05) hue-rotate(-4deg);
-}
+/* Soft low-brightness shadow grading for foreground campus photos */
 .story-hero-media,
 .gallery > *,
 .feature-block {
-  border: 1px solid rgba(255, 152, 72, 0.16);
+  position: relative;
+  border: 1px solid rgba(255, 152, 72, 0.12);
+}
+.story-hero-media img,
+.gallery-card-img,
+.feature-block img {
+  filter: sepia(10%) saturate(1.06) brightness(0.76) contrast(1.06) hue-rotate(-4deg);
+  transition: filter 0.35s ease;
+}
+.gallery > *:hover .gallery-card-img,
+.feature-block:hover img {
+  filter: sepia(8%) saturate(1.08) brightness(0.84) contrast(1.06) hue-rotate(-3deg);
+}
+.story-hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 100%);
 }
 
 /* ============================================================================
@@ -445,7 +462,7 @@ label.field-label {
   height: 100vh;
   height: 100svh;
   object-fit: cover;
-  filter: sepia(16%) saturate(1.18) brightness(0.86) hue-rotate(-5deg);
+  filter: sepia(14%) saturate(1.08) brightness(0.62) contrast(1.04) hue-rotate(-4deg);
 }
 .pin-copy {
   position: relative;
