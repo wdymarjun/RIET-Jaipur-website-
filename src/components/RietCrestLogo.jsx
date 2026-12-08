@@ -41,11 +41,15 @@ function buildGearPath(cx, cy, outerR, innerR, teeth = 20) {
 }
 
 /**
- * Animation: Circular iris clip-path expands from the center while the 20-tooth gear ring
- * rotates into lock position, rendered in monochrome #161617 / #f5f5f7 to match DESIGN.md.
+ * Authentic vector recreation of the original RIET Jaipur crimson gear crest
+ * matching the uploaded banner photo:
+ * - Deep crimson (#b51f24) 20-tooth engineering gear ring
+ * - White curved text: "RAJASTHAN INSTITUTE OF ENGINEERING AND TECHNOLOGY" + "JAIPUR"
+ * - Inner white disc with diya lamp of knowledge, bold crimson RIET, and lower gear motif
+ * - Circular iris opening + gear rotation reveal
  */
-export function RietGearCrest({ size = 42, animateKey = 0 }) {
-  const gearPath = useMemo(() => buildGearPath(100, 100, 96, 85, 20), []);
+export function RietGearCrest({ size = 64, animateKey = 0 }) {
+  const gearPath = useMemo(() => buildGearPath(100, 100, 96, 84, 20), []);
   const uid = `riet-${animateKey}`;
 
   return (
@@ -55,7 +59,7 @@ export function RietGearCrest({ size = 42, animateKey = 0 }) {
       width={size}
       height={size}
       className="riet-gear-svg"
-      aria-label="RIET Jaipur Gear Crest"
+      aria-label="RIET Jaipur Official Gear Crest"
     >
       <defs>
         <path id={`${uid}-top-arc`} d="M 30,100 A 70,70 0 1,1 170,100" />
@@ -66,47 +70,49 @@ export function RietGearCrest({ size = 42, animateKey = 0 }) {
       </defs>
 
       <g className="riet-gear-wheel">
-        <path d={gearPath} fill="none" stroke="#f5f5f7" strokeWidth="4" />
-        <circle cx="100" cy="100" r="82" fill="#161617" stroke="rgba(245,245,247,0.35)" strokeWidth="1.5" />
+        <path d={gearPath} fill="#b51f24" stroke="#8f171b" strokeWidth="1.5" />
+        <circle cx="100" cy="100" r="82" fill="#a81c21" />
       </g>
 
       <g clipPath={`url(#${uid}-iris)`}>
-        <circle cx="100" cy="100" r="78" fill="#161617" stroke="rgba(245,245,247,0.28)" strokeWidth="1.2" />
-        <text fill="#86868b" fontSize="9.2" fontWeight="600" letterSpacing="1.15">
+        <circle cx="100" cy="100" r="79" fill="#b51f24" stroke="#ffffff" strokeWidth="1.2" />
+        <text fill="#ffffff" fontSize="8.8" fontWeight="700" letterSpacing="0.9">
           <textPath href={`#${uid}-top-arc`} startOffset="50%" textAnchor="middle">
-            RAJASTHAN INSTITUTE OF ENGINEERING &amp; TECH.
+            RAJASTHAN INSTITUTE OF ENGINEERING AND TECH.
           </textPath>
         </text>
-        <text fill="#f5f5f7" fontSize="10" fontWeight="600" letterSpacing="2.4">
+        <text fill="#ffffff" fontSize="10" fontWeight="800" letterSpacing="2.2">
           <textPath href={`#${uid}-bot-arc`} startOffset="50%" textAnchor="middle">
             • JAIPUR •
           </textPath>
         </text>
 
-        <circle cx="100" cy="100" r="56" fill="#000000" stroke="rgba(245,245,247,0.4)" strokeWidth="2" />
+        <circle cx="100" cy="100" r="56" fill="#ffffff" stroke="#b51f24" strokeWidth="2.5" />
 
+        {/* Diya lamp of knowledge */}
         <g transform="translate(100, 68)" className="riet-emblem-pop">
-          <path d="M -14,6 Q 0,13 14,6 L 10,12 Q 0,16 -10,12 Z" fill="#f5f5f7" />
-          <path d="M 0,-7 C 4,-2 4,4 0,6 C -4,4 -4,-2 0,-7 Z" fill="#4da3ff" />
+          <path d="M -14,6 Q 0,13 14,6 L 10,12 Q 0,16 -10,12 Z" fill="#b51f24" />
+          <path d="M 0,-7 C 4,-2 4,4 0,6 C -4,4 -4,-2 0,-7 Z" fill="#f59e0b" />
+          <path d="M -22,12 Q -10,8 0,13 Q 10,8 22,12" fill="none" stroke="#b51f24" strokeWidth="1.5" />
         </g>
 
         <text
           x="100"
-          y="108"
+          y="109"
           textAnchor="middle"
-          fill="#f5f5f7"
-          fontFamily="Georgia, serif"
-          fontWeight="700"
-          fontSize="31"
-          letterSpacing="1.5"
+          fill="#b51f24"
+          fontFamily="Georgia, 'Times New Roman', serif"
+          fontWeight="900"
+          fontSize="32"
+          letterSpacing="1.2"
           className="riet-inner-letters"
         >
           RIET
         </text>
 
-        <g transform="translate(100, 131)" className="riet-emblem-pop">
-          <circle cx="0" cy="0" r="9" fill="none" stroke="#86868b" strokeWidth="1.8" strokeDasharray="3 2" />
-          <circle cx="0" cy="0" r="3" fill="#f5f5f7" />
+        <g transform="translate(100, 132)" className="riet-emblem-pop">
+          <circle cx="0" cy="0" r="9" fill="none" stroke="#b51f24" strokeWidth="1.8" strokeDasharray="3 2" />
+          <circle cx="0" cy="0" r="3.5" fill="#b51f24" />
         </g>
       </g>
     </svg>
@@ -116,7 +122,9 @@ export function RietGearCrest({ size = 42, animateKey = 0 }) {
 const RIET_LETTERS = ['R', 'I', 'E', 'T'];
 
 /**
- * Header lockup: monochrome animated gear crest + letter-by-letter spell reveal of R-I-E-T.
+ * Original RIET Jaipur White Masthead Lockup matching the uploaded banner photo:
+ * [Crimson Gear Crest] + [Black Serif RIET] + [|] + [RAJASTHAN INSTITUTE OF ENGINEERING AND TECHNOLOGY]
+ * + [25th Years Experience Gold Seal] + [RTU Kota Crest] + [REAP CODE 1025 Medallion]
  */
 export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
   const [playId, setPlayId] = useState(1);
@@ -128,40 +136,86 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
   }
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+    <div className="riet-original-masthead-row">
       <div
-        className="riet-lockup"
+        className="riet-original-lockup"
         onClick={() => {
           onNavigateHome();
           replay();
         }}
         title="Click to return Home & replay RIET crest reveal"
       >
-        <RietGearCrest size={40} animateKey={playId} />
-        <div className="riet-spell-wordmark" key={`word-${playId}`} aria-label="RIET">
-          {RIET_LETTERS.map((ch, idx) => (
-            <span
-              key={`${ch}-${playId}`}
-              className={`riet-spell-char ${letterClips[idx]}`}
-              style={{ animationDelay: `${220 + idx * 120}ms` }}
-            >
-              {ch}
-            </span>
-          ))}
+        <div className="riet-original-left">
+          <RietGearCrest size={62} animateKey={playId} />
+          <div className="riet-original-brand-col">
+            <div className="riet-original-wordmark" key={`word-${playId}`} aria-label="RIET">
+              {RIET_LETTERS.map((ch, idx) => (
+                <span
+                  key={`${ch}-${playId}`}
+                  className={`riet-spell-char ${letterClips[idx]}`}
+                  style={{ animationDelay: `${220 + idx * 120}ms` }}
+                >
+                  {ch}
+                </span>
+              ))}
+            </div>
+            <div className="riet-original-est">
+              Established in year 2000- RTU QIV RANKED A
+            </div>
+          </div>
+        </div>
+
+        <div className="riet-original-divider" aria-hidden="true" />
+
+        <div className="riet-original-name-col">
+          <div className="riet-original-fullname">
+            RAJASTHAN INSTITUTE OF
+            <br />
+            ENGINEERING AND TECHNOLOGY
+          </div>
+          <div className="riet-original-affiliation">
+            Approved by AICTE and Affiliated to Rajasthan Technical University, Kota
+          </div>
         </div>
       </div>
 
-      <button
-        type="button"
-        className="btn btn-sm"
-        onClick={() => {
-          replay();
-          onReplayIntro?.();
-        }}
-        title="Play RIET intro video & blur-in transition"
-      >
-        <Play size={11} /> Intro
-      </button>
+      {/* Right-Side 3 Original Seals from the Uploaded Photo */}
+      <div className="riet-original-seals">
+        {/* 1. 25th Years Experience Gold Seal */}
+        <div className="seal-badge-25" title="25th Years Experience (Established 2000)">
+          <div className="seal-25-num">25<sup>th</sup></div>
+          <div className="seal-25-sub">YEARS</div>
+          <div className="seal-25-ribbon">Experience</div>
+        </div>
+
+        {/* 2. RTU Kota Emblem */}
+        <div className="seal-badge-rtu" title="Affiliated to Rajasthan Technical University, Kota">
+          <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#ffffff" stroke="#e07a16" strokeWidth="4" />
+            <circle cx="32" cy="32" r="22" fill="#1d4ed8" />
+            <path d="M22,20 L38,18 L45,28 L40,42 L26,45 L18,32 Z" fill="#f5d090" />
+            <text x="32" y="36" textAnchor="middle" fill="#b51f24" fontSize="9.5" fontWeight="900">RTU</text>
+          </svg>
+        </div>
+
+        {/* 3. REAP CODE 1025 Crimson & Gold Medallion */}
+        <div className="seal-badge-reap" title="REAP Counselling Code 1025">
+          <div className="seal-reap-top">REAP CODE</div>
+          <div className="seal-reap-code">1025</div>
+        </div>
+
+        <button
+          type="button"
+          className="riet-intro-replay-btn"
+          onClick={() => {
+            replay();
+            onReplayIntro?.();
+          }}
+          title="Play Intro Video"
+        >
+          <Play size={11} /> Intro
+        </button>
+      </div>
     </div>
   );
 }
@@ -169,10 +223,8 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
 /**
  * Startup Video Intro Overlay:
  * - Plays /media/riet-intro.mp4 muted & inline across desktop, laptop, tablet, and mobile.
- * - Keeps the 16:9 circular crest centered while feathering the bottom-right corner & edges
- *   into #000 so the Gemini AI watermark is completely hidden across all screen sizes.
- * - Sets playbackRate = 0.8x and triggers a slow 1.6s blur-out of the video paired with a
- *   simultaneous blur-in of the entire website behind it.
+ * - Full-screen stretched with multi-layer black edge & corner feather hiding AI watermark.
+ * - Plays at 0.8x and triggers slow 1.65s blur-out paired with whole-website blur-in.
  */
 export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
   const videoRef = useRef(null);
@@ -195,7 +247,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
       return;
     }
 
-    // Immediately skip overlay when user prefers reduced motion
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
       onBeginExit();
       onFinish();
@@ -210,7 +261,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
     const playPromise = vid.play();
     if (playPromise?.catch) {
       playPromise.catch(() => {
-        // If browser blocks autoplay, gracefully blur-reveal website right away
         triggerExit();
       });
     }
@@ -228,7 +278,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
   function handleTimeUpdate() {
     const vid = videoRef.current;
     if (!vid || !vid.duration) return;
-    // Begin slow blur-out during the golden spark bloom near the end of the video
     if (vid.currentTime >= vid.duration - 1.45) {
       triggerExit();
     }
@@ -257,7 +306,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
           onEnded={triggerExit}
           onError={triggerExit}
         />
-        {/* Multi-layer black edge & corner vignette hides AI watermark across laptop & mobile */}
         <div className="riet-video-black-layers" aria-hidden="true" />
       </div>
     </div>
