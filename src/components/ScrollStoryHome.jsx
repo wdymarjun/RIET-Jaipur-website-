@@ -232,7 +232,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
             </button>
           </div>
 
-          <div className="story-hero-media">
+          <div className="story-hero-media" data-hide-gear>
             <img
               src="/images/campus/10-riet-campus-building.png"
               alt="RIET Jaipur main academic building"
@@ -248,7 +248,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
           <h2 className="headline reveal">Built for engineers, leaders, and builders.</h2>
         </div>
 
-        <div className="gallery">
+        <div className="gallery" data-hide-gear>
           {HIGHLIGHTS.map((item) => (
             <article key={item.title}>
               <img className="gallery-card-img" src={item.src} alt={item.alt} loading="lazy" />
@@ -262,7 +262,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
       </section>
 
       {/* 3. CAMPUS: Pinned photo, text passes over it (Section 5.2) */}
-      <section className="pin" aria-label="Campus story">
+      <section className="pin" aria-label="Campus story" data-hide-gear>
         <img
           className="pin-media"
           src="/images/campus/05-riet-campus-panorama.webp"
@@ -323,7 +323,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
           />
         </div>
 
-        <div className="feature-grid">
+        <div className="feature-grid" data-hide-gear>
           {LAB_BLOCKS.map((lab) => (
             <article key={lab.title} className="feature-block reveal reveal-media">
               <img src={lab.src} alt={lab.alt} loading="lazy" />
@@ -395,7 +395,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
           <h2 className="headline reveal">Falcon sports, cultural nights, and campus circulars.</h2>
         </div>
 
-        <div className="gallery">
+        <div className="gallery" data-hide-gear>
           {STUDENT_LIFE_GALLERY.map((item) => (
             <article key={item.title}>
               <img className="gallery-card-img" src={item.src} alt={item.alt} loading="lazy" />
@@ -419,7 +419,7 @@ export default function ScrollStoryHome({ programs, departments, notices, events
         <p className="eyebrow reveal">Compare Programmes</p>
         <h2 className="headline reveal" style={{ marginBottom: '2rem' }}>Find the right degree track.</h2>
 
-        <div className="compare-table-wrap reveal">
+        <div className="compare-table-wrap reveal" data-hide-gear>
           <table className="compare-table">
             <thead>
               <tr>

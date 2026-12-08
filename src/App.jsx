@@ -81,6 +81,64 @@ export default function App() {
     loadBootstrapData();
   }, [loadBootstrapData]);
 
+  // GEAR-DESIGN.md: faded RIET gear turns clockwise on scroll and hides while [data-hide-gear] blocks sit in middle half of screen
+  useEffect(() => {
+    const gear = document.getElementById('gear');
+    if (!gear) return undefined;
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DEG_PER_PX = 0.06; // turn speed: one full turn every 6000 px
+    const EASE = 0.08;       // smaller = slower to catch up
+    let angle = window.scrollY * DEG_PER_PX;
+    let running = false;
+    let rafId = 0;
+
+    function turn() {
+      const target = window.scrollY * DEG_PER_PX;
+      angle += (target - angle) * EASE;
+      gear.style.transform = `rotate(${angle}deg)`;
+      running = Math.abs(target - angle) > 0.05;
+      if (running) {
+        rafId = window.requestAnimationFrame(turn);
+      }
+    }
+
+    function onScroll() {
+      if (!running) {
+        running = true;
+        rafId = window.requestAnimationFrame(turn);
+      }
+    }
+
+    if (!calm) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      gear.style.transform = `rotate(${angle}deg)`;
+    }
+
+    const covering = new Set();
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) covering.add(e.target);
+          else covering.delete(e.target);
+        });
+        gear.classList.toggle('hidden', covering.size > 0);
+      },
+      { rootMargin: '-25% 0px -25% 0px' },
+    );
+
+    document.querySelectorAll('[data-hide-gear]').forEach((el) => watcher.observe(el));
+
+    return () => {
+      if (!calm) {
+        window.removeEventListener('scroll', onScroll);
+        if (rafId) window.cancelAnimationFrame(rafId);
+      }
+      watcher.disconnect();
+      gear.classList.remove('hidden');
+    };
+  }, [activeTab]);
+
   function handleAuthSuccess(token, authedUser) {
     setStoredAuth(token, authedUser);
     setUser(authedUser);

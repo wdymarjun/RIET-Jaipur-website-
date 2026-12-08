@@ -32,11 +32,38 @@ html {
 }
 
 /* Important: no overflow-x: hidden on html/body ancestors of .pin-media so sticky works */
+/* body keeps background: transparent so fixed #gear watermark (z-index: 0) shows above html background and behind main (z-index: 1) */
 body {
   margin: 0;
   font: var(--body);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Faded RIET gear watermark (GEAR-DESIGN.md) */
+#gear {
+  --size: min(130vh, 1100px, 150vw);
+  --glow: .20;      /* brightness: lower = fainter */
+  --soft: 4px;      /* blur: higher = softer */
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  width: var(--size);
+  height: var(--size);
+  top: calc(50% - var(--size) / 2);
+  right: calc(var(--size) * -0.77);
+  opacity: var(--glow);
+  filter: blur(var(--soft));
+  transition: opacity .9s ease;
+  will-change: transform;
+}
+#gear.hidden {
+  opacity: 0;
 }
 
 .container,
@@ -833,6 +860,8 @@ label.field-label {
 }
 
 .footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid rgba(245, 245, 247, 0.12);
   padding: 3rem 0;
   color: var(--muted);
