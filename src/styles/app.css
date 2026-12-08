@@ -745,35 +745,6 @@ label.field-label {
   }
 }
 
-.riet-video-controls {
-  position: fixed;
-  left: 50%;
-  bottom: clamp(1rem, 3.2vh, 2rem);
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  width: min(calc(100% - 2rem), 420px);
-  padding: 0.5rem 0.75rem;
-  border-radius: 980px;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 245, 247, 0.14);
-}
-.riet-video-progress-track {
-  flex: 1;
-  height: 2px;
-  background: rgba(245, 245, 247, 0.18);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.riet-video-progress-fill {
-  height: 100%;
-  background: var(--text);
-  transition: width 180ms linear;
-}
-
 /* 8 Geometric Clip-Path Transitions for letter-by-letter spell reveal */
 .clip-iris { animation-name: clipIrisAnim; }
 @keyframes clipIrisAnim { from { clip-path: circle(0% at 50% 50%); opacity: 0.2; } to { clip-path: circle(130% at 50% 50%); opacity: 1; } }

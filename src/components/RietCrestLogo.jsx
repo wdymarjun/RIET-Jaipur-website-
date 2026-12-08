@@ -177,7 +177,6 @@ export function RietHeaderLockup({ onReplayIntro, onNavigateHome }) {
 export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
   const videoRef = useRef(null);
   const exitTimerRef = useRef(null);
-  const [progress, setProgress] = useState(0);
 
   function triggerExit() {
     if (exitTimerRef.current) return;
@@ -193,7 +192,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
         clearTimeout(exitTimerRef.current);
         exitTimerRef.current = null;
       }
-      setProgress(0);
       return;
     }
 
@@ -230,7 +228,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
   function handleTimeUpdate() {
     const vid = videoRef.current;
     if (!vid || !vid.duration) return;
-    setProgress(Math.min(100, (vid.currentTime / vid.duration) * 100));
     // Begin slow blur-out during the golden spark bloom near the end of the video
     if (vid.currentTime >= vid.duration - 1.45) {
       triggerExit();
@@ -241,6 +238,7 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
     <div
       className={`riet-video-overlay ${exiting ? 'is-exiting' : ''}`}
       aria-label="RIET Jaipur opening sequence"
+      onClick={triggerExit}
     >
       <div className="riet-video-frame">
         <video
@@ -261,15 +259,6 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
         />
         {/* Multi-layer black edge & corner vignette hides AI watermark across laptop & mobile */}
         <div className="riet-video-black-layers" aria-hidden="true" />
-      </div>
-
-      <div className="riet-video-controls">
-        <div className="riet-video-progress-track" aria-hidden="true">
-          <div className="riet-video-progress-fill" style={{ width: `${progress}%` }} />
-        </div>
-        <button type="button" className="btn btn-sm" onClick={triggerExit}>
-          Skip Intro →
-        </button>
       </div>
     </div>
   );
