@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ClipboardCheck, Search, Sparkles } from 'lucide-react';
 import { apiRequest, formatInr } from '../lib/api';
+import { RiveStateOrb, SpotlightCard } from './MotionPrimitives';
 
 export default function AdmissionsSection({ programs }) {
   const [form, setForm] = useState({
@@ -99,7 +100,7 @@ export default function AdmissionsSection({ programs }) {
 
   return (
     <div className="grid grid-2" style={{ alignItems: 'start' }}>
-      <div className="card">
+      <SpotlightCard>
         <div className="section-head">
           <div>
             <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -107,6 +108,10 @@ export default function AdmissionsSection({ programs }) {
             </h2>
             <p>Submit full application for REAP (1025), CAM (1025), RMCAAP (225), or RMAT (278)</p>
           </div>
+          <RiveStateOrb
+            state={submitting ? 'loading' : error ? 'error' : createdApp ? 'success' : 'idle'}
+            label={submitting ? 'SAVING' : error ? 'ERROR' : createdApp ? 'APPLIED' : 'PORTAL'}
+          />
         </div>
 
         {error && <div className="alert alert-error">{error}</div>}
@@ -225,9 +230,9 @@ export default function AdmissionsSection({ programs }) {
             {submitting ? 'Submitting Application...' : 'Submit Admission Application'}
           </button>
         </form>
-      </div>
+      </SpotlightCard>
 
-      <div className="card">
+      <SpotlightCard delay={90}>
         <div className="section-head">
           <div>
             <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -269,7 +274,7 @@ export default function AdmissionsSection({ programs }) {
             </div>
           </div>
         )}
-      </div>
+      </SpotlightCard>
     </div>
   );
 }

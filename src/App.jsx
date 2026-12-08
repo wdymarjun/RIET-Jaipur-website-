@@ -13,6 +13,7 @@ import CampusNoticesEventsSection from './components/CampusNoticesEventsSection'
 import FeesDegreeSection from './components/FeesDegreeSection';
 import SupportSection from './components/SupportSection';
 import AdminDashboardSection from './components/AdminDashboardSection';
+import { ScrollProgressBar } from './components/MotionPrimitives';
 
 const TABS = [
   { id: 'home', label: 'Campus Home', icon: Home },
@@ -74,6 +75,8 @@ export default function App() {
 
   return (
     <div>
+      <ScrollProgressBar />
+
       {/* Institutional Utility Bar */}
       <div className="utility-bar">
         <div className="container utility-inner">
@@ -141,7 +144,10 @@ export default function App() {
       {pinnedNotice && (
         <div className="ticker-bar">
           <div className="container ticker-inner">
-            <span className="ticker-badge">Live Notice</span>
+            <span className="ticker-badge">
+              <span className="live-beacon" aria-hidden="true" />
+              Live Notice
+            </span>
             <span style={{ fontWeight: 600, color: '#0b192c', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {pinnedNotice.title} — {pinnedNotice.summary}
             </span>
@@ -156,45 +162,47 @@ export default function App() {
         </div>
       )}
 
-      {/* Active Section Viewport */}
+      {/* Active Section Viewport with Choreographed Stage Entrance */}
       <main className="container main-content">
-        {activeTab === 'home' && (
-          <HomeSection
-            notices={notices}
-            events={events}
-            placementOverview={placementOverview}
-            onNavigate={setActiveTab}
-          />
-        )}
-        {activeTab === 'academics' && (
-          <AcademicsSection departments={departments} programs={programs} />
-        )}
-        {activeTab === 'admissions' && (
-          <AdmissionsSection programs={programs} />
-        )}
-        {activeTab === 'placements' && (
-          <PlacementsSection
-            user={user}
-            overview={placementOverview}
-            onOpenAuth={() => setShowAuthModal(true)}
-          />
-        )}
-        {activeTab === 'campus' && (
-          <CampusNoticesEventsSection
-            notices={notices}
-            events={events}
-            onRefresh={loadBootstrapData}
-          />
-        )}
-        {activeTab === 'fees' && (
-          <FeesDegreeSection programs={programs} />
-        )}
-        {activeTab === 'support' && (
-          <SupportSection departments={departments} />
-        )}
-        {activeTab === 'admin' && (
-          <AdminDashboardSection user={user} onGlobalRefresh={loadBootstrapData} />
-        )}
+        <div key={activeTab} className="tab-stage">
+          {activeTab === 'home' && (
+            <HomeSection
+              notices={notices}
+              events={events}
+              placementOverview={placementOverview}
+              onNavigate={setActiveTab}
+            />
+          )}
+          {activeTab === 'academics' && (
+            <AcademicsSection departments={departments} programs={programs} />
+          )}
+          {activeTab === 'admissions' && (
+            <AdmissionsSection programs={programs} />
+          )}
+          {activeTab === 'placements' && (
+            <PlacementsSection
+              user={user}
+              overview={placementOverview}
+              onOpenAuth={() => setShowAuthModal(true)}
+            />
+          )}
+          {activeTab === 'campus' && (
+            <CampusNoticesEventsSection
+              notices={notices}
+              events={events}
+              onRefresh={loadBootstrapData}
+            />
+          )}
+          {activeTab === 'fees' && (
+            <FeesDegreeSection programs={programs} />
+          )}
+          {activeTab === 'support' && (
+            <SupportSection departments={departments} />
+          )}
+          {activeTab === 'admin' && (
+            <AdminDashboardSection user={user} onGlobalRefresh={loadBootstrapData} />
+          )}
+        </div>
       </main>
 
       {/* Footer */}

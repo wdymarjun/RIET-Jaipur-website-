@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Briefcase, Building, CheckCircle, AlertTriangle } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { SpotlightCard } from './MotionPrimitives';
 
 export default function PlacementsSection({ user, overview, onOpenAuth }) {
   const [drives, setDrives] = useState([]);
@@ -72,7 +73,7 @@ export default function PlacementsSection({ user, overview, onOpenAuth }) {
   return (
     <div className="grid" style={{ gap: 22 }}>
       <div className="grid grid-2">
-        <div className="card">
+        <SpotlightCard>
           <div className="section-head">
             <div>
               <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -90,9 +91,9 @@ export default function PlacementsSection({ user, overview, onOpenAuth }) {
               <span style={{ textAlign: 'right', fontWeight: 600 }}>{row.rate}% · {row.avgLpa} LPA</span>
             </div>
           ))}
-        </div>
+        </SpotlightCard>
 
-        <div className="card">
+        <SpotlightCard delay={90}>
           <div className="section-head">
             <div>
               <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -120,7 +121,7 @@ export default function PlacementsSection({ user, overview, onOpenAuth }) {
               Signed in as <strong>{user.full_name}</strong> ({user.roll_number || 'Student'}) · CGPA: <strong>{user.cgpa}</strong> · Active Backlogs: <strong>{user.active_backlogs}</strong> · Applied Drives: <strong>{myApps.length}</strong>
             </div>
           )}
-        </div>
+        </SpotlightCard>
       </div>
 
       <div className="card">

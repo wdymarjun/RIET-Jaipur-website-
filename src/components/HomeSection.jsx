@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { Award, ArrowRight, Bell, Calendar, PhoneCall, CheckCircle2 } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import {
+  HeroMotionCanvas,
+  RiveStateOrb,
+  AnimatedCounter,
+  SpotlightCard,
+  StripePipelineStory,
+} from './MotionPrimitives';
 
 export default function HomeSection({ notices, events, placementOverview, onNavigate }) {
   const [form, setForm] = useState({
@@ -45,15 +52,21 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
     industryCollaborations: '250+',
   };
 
+  const orbState = submitting ? 'loading' : error ? 'error' : result ? 'success' : 'idle';
+  const orbLabel = submitting ? 'SYNCING' : error ? 'CHECK INPUT' : result ? 'BOOKED' : 'LIVE DESK';
+
   return (
-    <div>
+    <div className="grid" style={{ gap: 22 }}>
       <section className="hero-banner">
+        <HeroMotionCanvas />
+
         <div>
           <div className="hero-kicker">
             <Award size={14} /> Est. 2000 · AICTE Approved · RTU Kota Affiliated · Ranked #1 RTU Electrical
           </div>
           <h1 className="hero-title">
-            Rajasthan Institute of Engineering & Technology, Jaipur
+            <span className="mask-line"><span>Rajasthan Institute of</span></span>
+            <span className="mask-line mask-line--delay"><span>Engineering &amp; Technology, Jaipur</span></span>
           </h1>
           <p style={{ color: '#e2e8f0', fontSize: 15, margin: '0 0 18px', maxWidth: 620 }}>
             Bhankrota, Ajmer Road — Next-generation digital campus unifying REAP/CAM/RMCAAP/RMAT admissions,
@@ -67,34 +80,37 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
               Explore Live Placement Drives
             </button>
             <button className="btn btn-outline" onClick={() => onNavigate('fees')}>
-              Fee Calculator & Receipt Portal
+              Fee Calculator &amp; Receipt Portal
             </button>
           </div>
 
           <div className="hero-metrics">
             <div className="metric-box">
-              <div className="metric-val">{stats.highestPackageLpa} LPA</div>
+              <div className="metric-val"><AnimatedCounter value={72} suffix=" LPA" /></div>
               <div className="metric-lbl">Highest Package</div>
             </div>
             <div className="metric-box">
-              <div className="metric-val">{stats.topPercentileLpa} LPA</div>
+              <div className="metric-val"><AnimatedCounter value={14.97} decimals={2} suffix=" LPA" /></div>
               <div className="metric-lbl">Top Percentile</div>
             </div>
             <div className="metric-box">
-              <div className="metric-val">{stats.totalRecruiters}</div>
+              <div className="metric-val"><AnimatedCounter value={800} suffix="+" /></div>
               <div className="metric-lbl">Total Recruiters</div>
             </div>
             <div className="metric-box">
-              <div className="metric-val">{stats.fortune500Offers}</div>
+              <div className="metric-val"><AnimatedCounter value={1000} suffix="+" /></div>
               <div className="metric-lbl">Fortune-500 Offers</div>
             </div>
           </div>
         </div>
 
         <div className="inquiry-panel">
-          <h3 style={{ margin: '0 0 4px', color: '#0b192c', display: 'flex', alignItems: 'center', gap: 8 }}>
-            <PhoneCall size={18} color="#b91c1c" /> Quick Admission Callback
-          </h3>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+            <h3 style={{ margin: 0, color: '#0b192c', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <PhoneCall size={18} color="#b91c1c" /> Quick Admission Callback
+            </h3>
+            <RiveStateOrb state={orbState} label={orbLabel} />
+          </div>
           <p style={{ margin: '0 0 12px', fontSize: 12, color: '#475569' }}>
             REAP Code: <strong>1025</strong> · CAM: <strong>1025</strong> · RMCAAP: <strong>225</strong> · RMAT: <strong>278</strong>
           </p>
@@ -144,13 +160,13 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
                 <option>Ph.D</option>
               </select>
               <select value={form.branchPreference} onChange={(e) => setForm({ ...form, branchPreference: e.target.value })}>
-                <option>Computer Science & Engineering</option>
-                <option>Artificial Intelligence & Data Science</option>
+                <option>Computer Science &amp; Engineering</option>
+                <option>Artificial Intelligence &amp; Data Science</option>
                 <option>Cyber Security</option>
-                <option>Computer Science & Design</option>
+                <option>Computer Science &amp; Design</option>
                 <option>Internet of Things</option>
                 <option>Information Technology</option>
-                <option>Electronics & Communication</option>
+                <option>Electronics &amp; Communication</option>
                 <option>Electrical Engineering</option>
                 <option>Mechanical Engineering</option>
                 <option>Civil Engineering</option>
@@ -177,8 +193,11 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
         </div>
       </section>
 
+      {/* Stripe-Style Interactive System Storytelling Diagram */}
+      <StripePipelineStory onNavigate={onNavigate} />
+
       <div className="grid grid-2">
-        <div className="card">
+        <SpotlightCard delay={40}>
           <div className="section-head">
             <div>
               <h2 style={{ fontSize: 18, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -200,15 +219,15 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
               </div>
             ))}
           </div>
-        </div>
+        </SpotlightCard>
 
-        <div className="card">
+        <SpotlightCard delay={120}>
           <div className="section-head">
             <div>
               <h2 style={{ fontSize: 18, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Calendar size={18} color="#0b192c" /> Upcoming Campus Events
               </h2>
-              <p>Conferences (ICCCT), Hackathons, Bootcamps & Fests</p>
+              <p>Conferences (ICCCT), Hackathons, Bootcamps &amp; Fests</p>
             </div>
             <button className="btn btn-outline btn-sm" onClick={() => onNavigate('campus')}>RSVP Now</button>
           </div>
@@ -226,7 +245,7 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
               </div>
             ))}
           </div>
-        </div>
+        </SpotlightCard>
       </div>
     </div>
   );
