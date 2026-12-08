@@ -242,27 +242,25 @@ export function RietVideoIntro({ open, exiting, onBeginExit, onFinish }) {
       className={`riet-video-overlay ${exiting ? 'is-exiting' : ''}`}
       aria-label="RIET Jaipur opening sequence"
     >
-      <div className="riet-video-stage">
-        <div className="riet-video-frame">
-          <video
-            ref={videoRef}
-            className="riet-intro-video"
-            src="/media/riet-intro.mp4"
-            muted
-            playsInline
-            autoPlay
-            preload="auto"
-            disablePictureInPicture
-            onLoadedMetadata={() => {
-              if (videoRef.current) videoRef.current.playbackRate = 0.8;
-            }}
-            onTimeUpdate={handleTimeUpdate}
-            onEnded={triggerExit}
-            onError={triggerExit}
-          />
-          {/* Corner & outer vignette mask hides the bottom-right AI watermark seamlessly on all devices */}
-          <div className="riet-video-watermark-mask" aria-hidden="true" />
-        </div>
+      <div className="riet-video-frame">
+        <video
+          ref={videoRef}
+          className="riet-intro-video"
+          src="/media/riet-intro.mp4"
+          muted
+          playsInline
+          autoPlay
+          preload="auto"
+          disablePictureInPicture
+          onLoadedMetadata={() => {
+            if (videoRef.current) videoRef.current.playbackRate = 0.8;
+          }}
+          onTimeUpdate={handleTimeUpdate}
+          onEnded={triggerExit}
+          onError={triggerExit}
+        />
+        {/* Multi-layer black edge & corner vignette hides AI watermark across laptop & mobile */}
+        <div className="riet-video-black-layers" aria-hidden="true" />
       </div>
 
       <div className="riet-video-controls">
