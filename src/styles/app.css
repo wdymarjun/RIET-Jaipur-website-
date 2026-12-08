@@ -298,8 +298,7 @@ label.field-label {
 .bar-fill { height: 100%; background: var(--accent); }
 
 /* ============================================================================
-   SUBTLE RAJASTHAN HERITAGE BACKGROUND BLENDING
-   Seamlessly fades architectural/cultural photos into #000 with zero harsh edges
+   LIGHT WARM-ORANGE RAJASTHAN HERITAGE BLENDING (non-gothic, sunlit off-notes)
    ============================================================================ */
 .heritage-band {
   position: relative;
@@ -312,31 +311,55 @@ label.field-label {
   pointer-events: none;
   overflow: hidden;
 }
+.heritage-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 70% at 50% 42%,
+    rgba(255, 148, 66, 0.14) 0%,
+    rgba(255, 122, 48, 0.06) 52%,
+    transparent 82%
+  );
+  mix-blend-mode: screen;
+}
 .heritage-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
   display: block;
-  opacity: 0.2;
-  filter: grayscale(62%) contrast(1.12) brightness(0.68);
+  opacity: 0.3;
+  filter: sepia(16%) saturate(1.18) brightness(1.04) contrast(1.02) hue-rotate(-5deg);
   -webkit-mask-image:
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.9) 74%, transparent 100%),
-    radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 22%, rgba(0, 0, 0, 0.92) 76%, transparent 100%),
+    radial-gradient(ellipse 88% 82% at 50% 46%, #000 38%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 24%, rgba(0, 0, 0, 0.9) 74%, transparent 100%),
-    radial-gradient(ellipse 85% 80% at 50% 45%, #000 35%, transparent 100%);
+    linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.92) 22%, rgba(0, 0, 0, 0.92) 76%, transparent 100%),
+    radial-gradient(ellipse 88% 82% at 50% 46%, #000 38%, transparent 100%);
   mask-composite: intersect;
 }
 .heritage-bg--hero img {
-  opacity: 0.24;
+  opacity: 0.34;
   object-position: center 22%;
-  filter: grayscale(55%) contrast(1.15) brightness(0.64);
+  filter: sepia(18%) saturate(1.2) brightness(1.06) contrast(1.02) hue-rotate(-6deg);
 }
 .heritage-bg--subtle img {
-  opacity: 0.14;
-  filter: grayscale(78%) contrast(1.1) brightness(0.62);
+  opacity: 0.24;
+  filter: sepia(18%) saturate(1.16) brightness(1.02) hue-rotate(-5deg);
+}
+
+/* Luminous warm sandstone off-note for foreground photo frames */
+.story-hero-media img,
+.gallery-card-img,
+.feature-block img {
+  filter: sepia(10%) saturate(1.12) brightness(1.05) hue-rotate(-4deg);
+}
+.story-hero-media,
+.gallery > *,
+.feature-block {
+  border: 1px solid rgba(255, 152, 72, 0.16);
 }
 
 /* ============================================================================
@@ -422,7 +445,7 @@ label.field-label {
   height: 100vh;
   height: 100svh;
   object-fit: cover;
-  filter: brightness(0.45);
+  filter: sepia(16%) saturate(1.18) brightness(0.86) hue-rotate(-5deg);
 }
 .pin-copy {
   position: relative;

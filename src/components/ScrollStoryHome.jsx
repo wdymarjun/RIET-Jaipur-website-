@@ -87,10 +87,22 @@ const STUDENT_LIFE_GALLERY = [
     body: 'Faculty, leadership, and student organizers kicking off RIET’s annual sports and cultural meet.',
   },
   {
+    src: '/images/rajasthan/10-rajasthan-pushkar-camels.jpg',
+    alt: 'Pushkar Camel Fair heritage in Rajasthan',
+    title: 'Camels & Living Rajasthan.',
+    body: 'Iconic desert caravans, Pushkar traditions, and golden sandstone horizons across Rajasthan.',
+  },
+  {
     src: '/images/rajasthan/01-jaipur-hawa-mahal.jpg',
     alt: 'Hawa Mahal sandstone jharokha architecture in Jaipur',
     title: 'Jaipur Heritage.',
     body: 'Located in the Pink City — sandstone craft, geometry, and centuries of Rajasthani engineering.',
+  },
+  {
+    src: '/images/rajasthan/09-rajasthan-camel-dunes.jpg',
+    alt: 'Traditional camel safari in Rajasthan',
+    title: 'Desert Camel Trails.',
+    body: 'Warm golden-hour camel trails connecting Rajasthan’s cultural identity with campus life.',
   },
   {
     src: '/images/campus/04-riet-falcon-2k25-highlight.webp',
@@ -403,8 +415,11 @@ export default function ScrollStoryHome({ programs, departments, notices, events
         </div>
       </section>
 
-      {/* 7. STUDENT LIFE: Horizontal gallery + live notices & events preview */}
-      <section className="story-section">
+      {/* 7. STUDENT LIFE: Horizontal gallery + warm camel heritage backdrop */}
+      <section className="story-section heritage-band">
+        <div className="heritage-bg heritage-bg--subtle" aria-hidden="true">
+          <img src="/images/rajasthan/10-rajasthan-pushkar-camels.jpg" alt="" loading="lazy" />
+        </div>
         <div className="container" style={{ marginBottom: '2.5rem' }}>
           <p className="eyebrow reveal">Student Life</p>
           <h2 className="headline reveal">Falcon sports, cultural nights, and campus circulars.</h2>
