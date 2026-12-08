@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { LogIn, LogOut, User } from 'lucide-react';
+import { LogIn, LogOut, Play, User } from 'lucide-react';
 import { apiRequest, getStoredUser, setStoredAuth } from './lib/api';
 import AuthModal from './components/AuthModal';
 import ScrollStoryHome from './components/ScrollStoryHome';
@@ -10,7 +10,7 @@ import CampusNoticesEventsSection from './components/CampusNoticesEventsSection'
 import FeesDegreeSection from './components/FeesDegreeSection';
 import SupportSection from './components/SupportSection';
 import AdminDashboardSection from './components/AdminDashboardSection';
-import { RietHeaderLockup, RietVideoIntro } from './components/RietCrestLogo';
+import { RietHeaderBanner, RietVideoIntro } from './components/RietCrestLogo';
 
 const TABS = [
   { id: 'home', label: 'Overview' },
@@ -98,49 +98,16 @@ export default function App() {
     <div>
       {/* Entire Website Shell: blurs in slowly while the opening video blurs out */}
       <div className={`site-blur-shell ${siteBlurred ? 'is-blurred-behind' : 'is-focused'}`}>
-        {/* Authentic 3-Tier RIET Jaipur Header Matching Original Design & Colors */}
+        {/* Top Masthead holding the exact uploaded original RIET photo blended on #000 */}
+        <div className="riet-top-banner-band">
+          <div className="container">
+            <RietHeaderBanner onNavigateHome={() => navigateTo('home')} />
+          </div>
+        </div>
+
+        {/* Sticky Dark Frosted Navigation Bar — blends the whole UI background to dark */}
         <header className="site-header">
-          {/* Tier 1: Crimson Top Utility Bar (#b51f24) */}
-          <div className="riet-topbar">
-            <div className="riet-topbar-inner">
-              <div className="riet-topbar-links">
-                <button type="button" className="riet-topbar-btn" onClick={() => navigateTo('fees')}>
-                  Upload Payment Details / Pay Fees
-                </button>
-              </div>
-              <div className="riet-topbar-links">
-                <button type="button" className="riet-topbar-btn" onClick={() => navigateTo('home')}>Virtual Tour</button>
-                <button type="button" className="riet-topbar-btn" onClick={() => navigateTo('campus')}>Sports &amp; Events</button>
-                <button type="button" className="riet-topbar-btn" onClick={() => navigateTo('placements')}>Career</button>
-                <button type="button" className="riet-topbar-btn" onClick={() => navigateTo('support')}>Contact Us</button>
-                <button type="button" className="riet-topbar-btn" onClick={() => navigateTo('campus')}>ICCCT</button>
-                {user ? (
-                  <button type="button" className="riet-topbar-btn" onClick={handleLogout}>
-                    <LogOut size={11} style={{ verticalAlign: 'middle' }} /> {user.full_name} (Sign Out)
-                  </button>
-                ) : (
-                  <button type="button" className="riet-topbar-btn" onClick={() => setShowAuthModal(true)}>
-                    <LogIn size={11} style={{ verticalAlign: 'middle' }} /> Portal Sign In
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Tier 2: Crisp White Brand Masthead with Original RIET Crest, Typography & 3 Seals */}
-          <div className="riet-masthead-wrap">
-            <div className="header-inner">
-              <RietHeaderLockup
-                onNavigateHome={() => navigateTo('home')}
-                onReplayIntro={replayVideoIntro}
-              />
-            </div>
-          </div>
-        </header>
-
-        {/* Tier 3: Sticky Light Grey Nav Bar with Signature Gold Apply CTA */}
-        <div className="riet-nav-bar">
-          <div className="riet-nav-inner">
+          <div className="header-inner">
             <nav className="nav-links" aria-label="Primary sections">
               {TABS.map((t) => (
                 <button
@@ -153,27 +120,28 @@ export default function App() {
                 </button>
               ))}
             </nav>
-            <button
-              type="button"
-              className="riet-nav-gold-cta"
-              onClick={() => navigateTo('admissions')}
-            >
-              Apply Now · REAP 1025
-            </button>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <button type="button" className="btn btn-sm" onClick={replayVideoIntro} title="Replay Intro Video">
+                <Play size={11} /> Intro
+              </button>
+              {user ? (
+                <>
+                  <span className="badge">
+                    <User size={12} /> {user.full_name}
+                  </span>
+                  <button type="button" className="btn btn-sm" onClick={handleLogout}>
+                    <LogOut size={13} /> Sign Out
+                  </button>
+                </>
+              ) : (
+                <button type="button" className="btn btn-sm" onClick={() => setShowAuthModal(true)}>
+                  <LogIn size={13} /> Sign In
+                </button>
+              )}
+            </div>
           </div>
-        </div>
-
-        {/* Original Gold Announcement Banner */}
-        <div className="riet-gold-strip">
-          RIET is now ranked 1 ENGINEERING COLLEGE in RTU RANKING for Electrical engineering · REAP Code: 1025 · CAM: 1025 · RMCAAP: 225 · RMAT: 278
-        </div>
-
-        {/* Right-Edge Vertical Crimson REAP Rail */}
-        <div className="riet-side-reap-rail">
-          <button type="button" className="riet-side-tab" onClick={() => navigateTo('admissions')}>Enquire Now</button>
-          <button type="button" className="riet-side-tab" onClick={() => navigateTo('admissions')}>REAP Code: 1025</button>
-          <button type="button" className="riet-side-tab" onClick={() => navigateTo('admissions')}>CAM:1025 RMCAAP:225</button>
-        </div>
+        </header>
 
       {/* Main Content: Full-bleed scroll-story on Home, wide portal area on inner tabs */}
       {activeTab === 'home' ? (
