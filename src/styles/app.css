@@ -947,11 +947,64 @@ label.field-label {
 }
 @keyframes sweep { from { --p: 0%; } to { --p: 160%; } }
 
+/* Original RIET crest emblem anchored strictly behind the "R" of "RIET Jaipur" (blurred, dim, slowly turning gear) */
+.story-hero .container > * {
+  position: relative;
+  z-index: 3;
+}
+.story-hero .container > .hero-headline-wrap {
+  z-index: 1;
+}
+.hero-headline-wrap {
+  position: relative;
+  font-size: clamp(2.5rem, 4.75vw, 5.75rem);
+  line-height: 1.1;
+}
+.hero-headline-wrap .sweep {
+  position: relative;
+  z-index: 2;
+  font-size: 1em;
+}
+.hero-riet-crest-bg {
+  position: absolute;
+  left: 0.34em;
+  top: 0.54em;
+  width: 2.35em;
+  height: 2.35em;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(2.4px) brightness(0.45) contrast(1.06);
+  opacity: 0.55;
+}
+.hero-crest-gear {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  animation: heroGearSlowRotate 54s linear infinite;
+  will-change: transform;
+}
+.hero-crest-inner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+@keyframes heroGearSlowRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  .hero-crest-gear { animation: none !important; }
   .reveal, .js-reveal { opacity: 1 !important; filter: none !important; transform: none !important; }
 }
