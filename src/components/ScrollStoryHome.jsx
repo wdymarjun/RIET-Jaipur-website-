@@ -204,7 +204,9 @@ export default function ScrollStoryHome({ programs, departments, notices, events
       {/* 1. HERO: "RIET Jaipur", one-line tagline, full-screen campus photo */}
       <section className="story-hero container">
         <p className="eyebrow">Bhankrota · Ajmer Road · Jaipur · Est. 2000</p>
-        <h1 className="display">RIET Jaipur.</h1>
+        <h1 className="sweep">
+          <span className="line" data-text="RIET Jaipur">RIET Jaipur</span>
+        </h1>
         <p className="muted-copy" style={{ marginTop: '1rem' }}>
           <strong>Rajasthan Institute of Engineering and Technology</strong> — AICTE approved and affiliated to Rajasthan Technical University, Kota.
         </p>

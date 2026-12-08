@@ -666,6 +666,54 @@ label.field-label {
   border-color: rgba(245, 245, 247, 0.1) !important;
 }
 
+@property --p { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+/* Animation (HEADLINE-DESIGN.md): soft tilted red-orange sweep uncovers "RIET Jaipur" left-to-right without moving text */
+.sweep {
+  --final: #fff;
+  --red: #ff2d20;
+  --orange: #ff8a00;
+  margin: 0;
+  font: 400 clamp(2.5rem, 4.75vw, 5.75rem)/1.1 "Inter", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+.sweep .line {
+  --p: 160%;
+  position: relative;
+  display: block;
+  width: fit-content;
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+  color: transparent;
+  background-image: linear-gradient(28deg,
+    var(--final) calc(var(--p) - 60%),
+    #ffd0a1      calc(var(--p) - 46%),
+    var(--red)   calc(var(--p) - 32%),
+    var(--orange) calc(var(--p) - 18%),
+    transparent  var(--p));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* soft blurred copy that travels with the edge */
+.sweep .line::after {
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(28deg,
+    transparent calc(var(--p) - 30%),
+    var(--orange) calc(var(--p) - 10%),
+    transparent calc(var(--p) + 6%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: blur(7px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sweep .line { animation: sweep 1.4s cubic-bezier(.35, .45, .45, 1) .2s both; }
+  .sweep .line:nth-child(2) { animation-delay: .8s; }
+}
+@keyframes sweep { from { --p: 0%; } to { --p: 160%; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
