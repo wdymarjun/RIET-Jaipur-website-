@@ -874,29 +874,237 @@ label.field-label {
   font-size: 0.9rem;
 }
 
-/* Override any residual inline light backgrounds inside portal sub-sections */
+/* Override any residual inline light backgrounds inside portal sub-sections & modals (both hex and browser rgb() serialization) */
 [data-portal-area] [style*="background: #f8fafc"],
 [data-portal-area] [style*="background:#f8fafc"],
+[data-portal-area] [style*="rgb(248, 250, 252)"],
 [data-portal-area] [style*="background: #fff"],
 [data-portal-area] [style*="background:#fff"],
+[data-portal-area] [style*="rgb(255, 255, 255)"],
 [data-portal-area] [style*="background: #eff6ff"],
+[data-portal-area] [style*="rgb(239, 246, 255)"],
 [data-portal-area] [style*="background: #fffbeb"],
-[data-portal-area] [style*="background: #fef2f2"] {
-  background: var(--surface) !important;
+[data-portal-area] [style*="rgb(255, 251, 235)"],
+[data-portal-area] [style*="background: #fef2f2"],
+[data-portal-area] [style*="rgb(254, 242, 242)"],
+[data-portal-area] [style*="rgb(241, 245, 249)"] {
+  background: #1c1c1f !important;
   color: var(--text) !important;
   border-color: rgba(245, 245, 247, 0.14) !important;
 }
 [data-portal-area] [style*="color: #0b192c"],
+[data-portal-area] [style*="rgb(11, 25, 44)"],
 [data-portal-area] [style*="color: #1e3a8a"],
+[data-portal-area] [style*="rgb(30, 58, 138)"] {
+  color: var(--text) !important;
+}
 [data-portal-area] [style*="color: #334155"],
+[data-portal-area] [style*="rgb(51, 65, 85)"],
 [data-portal-area] [style*="color: #475569"],
-[data-portal-area] [style*="color: #64748b"] {
+[data-portal-area] [style*="rgb(71, 85, 105)"],
+[data-portal-area] [style*="color: #64748b"],
+[data-portal-area] [style*="rgb(100, 116, 139)"],
+.modal-box [style*="rgb(71, 85, 105)"] {
   color: var(--muted) !important;
 }
+[data-portal-area] [style*="rgb(203, 213, 225)"],
+[data-portal-area] [style*="rgb(226, 232, 240)"],
+[data-portal-area] [style*="rgb(241, 245, 249)"] {
+  border-color: rgba(245, 245, 247, 0.12) !important;
+}
 [data-portal-area] table th,
-[data-portal-area] table td {
+[data-portal-area] table td,
+.portal-table th,
+.portal-table td {
   color: var(--text);
   border-color: rgba(245, 245, 247, 0.1) !important;
+}
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.portal-table th {
+  text-align: left;
+  padding: 0.75rem 0.6rem;
+  color: var(--muted);
+  border-bottom: 1px solid rgba(245, 245, 247, 0.16);
+}
+.portal-table td {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid rgba(245, 245, 247, 0.08);
+}
+
+/* Academic Departments & Faculty Directory Dark Split + Left-Side Ambient RIET Crest */
+.academics-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+@media (max-width: 820px) {
+  .academics-split {
+    grid-template-columns: 1fr;
+  }
+}
+.academics-left-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.dept-list-scroll {
+  display: grid;
+  gap: 0.55rem;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+  align-content: start;
+}
+.dept-item-btn {
+  text-align: left;
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 245, 247, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.dept-item-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(245, 245, 247, 0.26);
+}
+.dept-item-btn.is-active {
+  background: rgba(180, 32, 37, 0.14);
+  border-color: rgba(255, 92, 87, 0.72);
+}
+.dept-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dept-item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+.dept-item-meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+.dept-empty-note {
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(245, 245, 247, 0.18);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.academics-left-crest-slot {
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  pointer-events: none;
+}
+.academics-left-crest {
+  position: relative;
+  width: clamp(170px, 18vw, 225px);
+  height: clamp(170px, 18vw, 225px);
+  filter: blur(2px) brightness(0.42) contrast(1.06);
+  opacity: 0.5;
+}
+.dept-detail-panel {
+  border: 1px solid rgba(245, 245, 247, 0.12);
+  border-radius: 20px;
+  padding: clamp(1.1rem, 2.5vw, 1.5rem);
+  background: #101012;
+  color: var(--text);
+  min-width: 0;
+}
+.dept-detail-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.dept-detail-title {
+  margin: 0.5rem 0 0.25rem;
+  font: var(--title);
+  color: var(--text);
+}
+.dept-detail-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dept-detail-meta strong {
+  color: var(--text);
+}
+.dept-detail-stats {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.dept-detail-stats strong {
+  color: var(--text);
+}
+.dept-detail-summary {
+  font-size: 0.9375rem;
+  color: var(--muted);
+  margin: 0.85rem 0 0;
+  line-height: 1.55;
+}
+.dept-subcard {
+  background: #18181b;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 1px solid rgba(245, 245, 247, 0.1);
+  color: var(--text);
+}
+.dept-subcard h4 {
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text);
+}
+.dept-subcard ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.dept-faculty-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.85rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed rgba(245, 245, 247, 0.12);
+}
+.dept-faculty-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.dept-faculty-name {
+  color: var(--text);
+}
+.dept-faculty-spec {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+.dept-faculty-email {
+  font-size: 0.78rem;
+  color: var(--accent);
 }
 
 @property --p { syntax: "<percentage>"; inherits: true; initial-value: 0%; }

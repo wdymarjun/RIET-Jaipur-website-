@@ -10,7 +10,7 @@ const inquiryLimiter = createRateLimiter({ windowMs: 60_000, max: 20 });
 
 router.get('/overview', asyncHandler(async (_req, res) => {
   const db = getDb();
-  const drives = db.prepare('SELECT COUNT(*) AS total, SUM(CASE WHEN status = "open" THEN 1 ELSE 0 END) AS open_count FROM placement_drives').get();
+  const drives = db.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_count FROM placement_drives").get();
   const applicationsCount = db.prepare('SELECT COUNT(*) AS cnt FROM placement_applications').get().cnt;
 
   return sendOk(res, {

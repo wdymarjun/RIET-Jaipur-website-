@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, Building2, FileText, Users, Cpu } from 'lucide-react';
 import { apiRequest, formatInr } from '../lib/api';
+import { RietOriginalCrest } from './RietCrestLogo';
 
 export default function AcademicsSection({ departments, programs }) {
   const [levelFilter, setLevelFilter] = useState('');
@@ -9,6 +10,12 @@ export default function AcademicsSection({ departments, programs }) {
   const [deptDetail, setDeptDetail] = useState(null);
   const [resources, setResources] = useState([]);
   const [progFilter, setProgFilter] = useState('');
+
+  useEffect(() => {
+    if (!selectedSlug && departments.length > 0) {
+      setSelectedSlug(departments[0].slug);
+    }
+  }, [departments, selectedSlug]);
 
   useEffect(() => {
     if (!selectedSlug) return;
@@ -52,83 +59,93 @@ export default function AcademicsSection({ departments, programs }) {
           </div>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 18 }}>
-          <div className="grid" style={{ gap: 8, alignContent: 'start' }}>
-            {filteredDepts.map((d) => (
-              <button
-                key={d.slug}
-                onClick={() => setSelectedSlug(d.slug)}
-                style={{
-                  textAlign: 'left',
-                  padding: '12px 14px',
-                  borderRadius: 10,
-                  border: selectedSlug === d.slug ? '2px solid #b91c1c' : '1px solid #e2e8f0',
-                  background: selectedSlug === d.slug ? '#fef2f2' : '#fff',
-                  cursor: 'pointer',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontWeight: 700, fontSize: 14, color: '#0b192c' }}>{d.name}</span>
-                  <span className="badge badge-navy">{d.short_code}</span>
+        <div className="academics-split">
+          <div className="academics-left-rail">
+            <div className="dept-list-scroll">
+              {filteredDepts.map((d) => (
+                <button
+                  key={d.slug}
+                  type="button"
+                  onClick={() => setSelectedSlug(d.slug)}
+                  className={`dept-item-btn ${selectedSlug === d.slug ? 'is-active' : ''}`}
+                >
+                  <div className="dept-item-top">
+                    <span className="dept-item-name">{d.name}</span>
+                    <span className="badge badge-navy">{d.short_code}</span>
+                  </div>
+                  <div className="dept-item-meta">
+                    HOD: {d.hod_name} · Intake: {d.intake_capacity} · {d.lab_count} Labs
+                  </div>
+                </button>
+              ))}
+              {filteredDepts.length === 0 && (
+                <div className="dept-empty-note">
+                  No departments match the current search filter.
                 </div>
-                <div style={{ fontSize: 12, color: '#475569', marginTop: 4 }}>
-                  HOD: {d.hod_name} · Intake: {d.intake_capacity} · {d.lab_count} Labs
-                </div>
-              </button>
-            ))}
+              )}
+            </div>
+
+            {/* Low-brightened RIET logo on the left side: outer gear rotates slowly while inner RIET stays fixed */}
+            <div className="academics-left-crest-slot" aria-hidden="true">
+              <RietOriginalCrest className="academics-left-crest" />
+            </div>
           </div>
 
           {deptDetail && (
-            <div style={{ border: '1px solid #cbd5e1', borderRadius: 12, padding: 20, background: '#f8fafc' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+            <div className="dept-detail-panel">
+              <div className="dept-detail-head">
                 <div>
                   <span className="badge badge-red">{deptDetail.level}</span>
-                  <h3 style={{ margin: '8px 0 4px', color: '#0b192c' }}>{deptDetail.name}</h3>
-                  <div style={{ fontSize: 13, color: '#475569' }}>
+                  <h3 className="dept-detail-title">{deptDetail.name}</h3>
+                  <div className="dept-detail-meta">
                     Est. {deptDetail.established_year} · HOD: <strong>{deptDetail.hod_name}</strong> ({deptDetail.hod_email})
                   </div>
                 </div>
-                <div style={{ textAlign: 'right', fontSize: 13 }}>
+                <div className="dept-detail-stats">
                   <div><strong>{deptDetail.intake_capacity}</strong> Intake</div>
                   <div><strong>{deptDetail.faculty_count}</strong> Faculty · <strong>{deptDetail.lab_count}</strong> Labs</div>
                 </div>
               </div>
 
-              <p style={{ fontSize: 14, marginTop: 12 }}>{deptDetail.summary}</p>
+              <p className="dept-detail-summary">{deptDetail.summary}</p>
 
               <div className="grid grid-2" style={{ marginTop: 14 }}>
-                <div style={{ background: '#fff', padding: 14, borderRadius: 10, border: '1px solid #e2e8f0' }}>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Cpu size={15} color="#b91c1c" /> Specialized Laboratories
+                <div className="dept-subcard">
+                  <h4>
+                    <Cpu size={15} color="#ff5c57" /> Specialized Laboratories
                   </h4>
-                  <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
+                  <ul>
                     {deptDetail.key_labs.map((lab) => <li key={lab}>{lab}</li>)}
                   </ul>
                 </div>
 
-                <div style={{ background: '#fff', padding: 14, borderRadius: 10, border: '1px solid #e2e8f0' }}>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Building2 size={15} color="#0b192c" /> Department Highlights
+                <div className="dept-subcard">
+                  <h4>
+                    <Building2 size={15} color="#4da3ff" /> Department Highlights
                   </h4>
-                  <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
+                  <ul>
                     {deptDetail.highlights.map((h) => <li key={h}>{h}</li>)}
                   </ul>
                 </div>
               </div>
 
               {deptDetail.faculty?.length > 0 && (
-                <div style={{ marginTop: 14, background: '#fff', padding: 14, borderRadius: 10, border: '1px solid #e2e8f0' }}>
-                  <h4 style={{ margin: '0 0 8px', fontSize: 13, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <Users size={15} color="#047857" /> Core Faculty
+                <div className="dept-subcard" style={{ marginTop: 14 }}>
+                  <h4>
+                    <Users size={15} color="#34d399" /> Core Faculty
                   </h4>
-                  <div className="grid" style={{ gap: 8 }}>
+                  <div className="grid" style={{ gap: 10 }}>
                     {deptDetail.faculty.map((f) => (
-                      <div key={f.id} style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', fontSize: 13, paddingBottom: 6, borderBottom: '1px dashed #e2e8f0' }}>
+                      <div key={f.id} className="dept-faculty-row">
                         <div>
-                          <strong>{f.name}</strong> — {f.designation} ({f.qualification})
-                          <div style={{ fontSize: 12, color: '#64748b' }}>Specialization: {f.specialization} · {f.experience_years} yrs exp</div>
+                          <div className="dept-faculty-name">
+                            <strong>{f.name}</strong> — {f.designation} ({f.qualification})
+                          </div>
+                          <div className="dept-faculty-spec">
+                            Specialization: {f.specialization} · {f.experience_years} yrs exp
+                          </div>
                         </div>
-                        <span style={{ fontSize: 12, color: '#0b192c' }}>{f.email}</span>
+                        <span className="dept-faculty-email">{f.email}</span>
                       </div>
                     ))}
                   </div>
@@ -143,7 +160,7 @@ export default function AcademicsSection({ departments, programs }) {
         <div className="section-head">
           <div>
             <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <BookOpen size={20} color="#b91c1c" /> Programs, Fee Matrix & Eligibility
+              <BookOpen size={20} color="#ff5c57" /> Programs, Fee Matrix & Eligibility
             </h2>
             <p>UG, PG, and Doctoral programs affiliated to Rajasthan Technical University (RTU), Kota</p>
           </div>
@@ -151,7 +168,8 @@ export default function AcademicsSection({ departments, programs }) {
             {['', 'UG', 'PG', 'Doctoral'].map((lvl) => (
               <button
                 key={lvl || 'ALL'}
-                className={`btn btn-sm ${progFilter === lvl ? 'btn-navy' : 'btn-outline'}`}
+                type="button"
+                className={`btn btn-sm ${progFilter === lvl ? 'btn-primary' : 'btn-outline'}`}
                 onClick={() => setProgFilter(lvl)}
               >
                 {lvl || 'All Programs'}
@@ -161,30 +179,30 @@ export default function AcademicsSection({ departments, programs }) {
         </div>
 
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+          <table className="portal-table">
             <thead>
-              <tr style={{ textAlign: 'left', borderBottom: '2px solid #e2e8f0', color: '#475569' }}>
-                <th style={{ padding: '10px 8px' }}>Program</th>
-                <th style={{ padding: '10px 8px' }}>Level</th>
-                <th style={{ padding: '10px 8px' }}>Duration</th>
-                <th style={{ padding: '10px 8px' }}>Counselling</th>
-                <th style={{ padding: '10px 8px' }}>Intake</th>
-                <th style={{ padding: '10px 8px' }}>Annual Fee</th>
-                <th style={{ padding: '10px 8px' }}>Eligibility</th>
+              <tr>
+                <th>Program</th>
+                <th>Level</th>
+                <th>Duration</th>
+                <th>Counselling</th>
+                <th>Intake</th>
+                <th>Annual Fee</th>
+                <th>Eligibility</th>
               </tr>
             </thead>
             <tbody>
               {filteredProgs.map((p) => (
-                <tr key={p.code} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '10px 8px', fontWeight: 600 }}>{p.name}</td>
-                  <td style={{ padding: '10px 8px' }}><span className="badge badge-navy">{p.degree_level}</span></td>
-                  <td style={{ padding: '10px 8px' }}>{p.duration_years} Yrs</td>
-                  <td style={{ padding: '10px 8px' }}><span className="badge badge-amber">{p.counselling_code}</span></td>
-                  <td style={{ padding: '10px 8px' }}>{p.intake}</td>
-                  <td style={{ padding: '10px 8px', fontWeight: 700 }}>
+                <tr key={p.code}>
+                  <td style={{ fontWeight: 600 }}>{p.name}</td>
+                  <td><span className="badge badge-navy">{p.degree_level}</span></td>
+                  <td>{p.duration_years} Yrs</td>
+                  <td><span className="badge badge-amber">{p.counselling_code}</span></td>
+                  <td>{p.intake}</td>
+                  <td style={{ fontWeight: 700 }}>
                     {formatInr(p.annual_tuition_inr + p.development_fee_inr + p.exam_fee_inr)}
                   </td>
-                  <td style={{ padding: '10px 8px', color: '#475569' }}>{p.eligibility}</td>
+                  <td style={{ color: 'var(--muted)' }}>{p.eligibility}</td>
                 </tr>
               ))}
             </tbody>
@@ -196,21 +214,21 @@ export default function AcademicsSection({ departments, programs }) {
         <div className="section-head">
           <div>
             <h2 style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <FileText size={20} color="#0b192c" /> Statutory Approvals, Academic Calendars & Lab Manuals
+              <FileText size={20} color="#4da3ff" /> Statutory Approvals, Academic Calendars & Lab Manuals
             </h2>
             <p>Verified AICTE EOA, RTU Kota EOAA orders, Institutional Policies, and Department Lab Manuals</p>
           </div>
         </div>
         <div className="grid grid-3">
           {resources.map((r) => (
-            <div key={r.id} style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: 14 }}>
+            <div key={r.id} className="dept-subcard">
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                 <span className="badge badge-green">{r.category}</span>
-                <span style={{ fontSize: 12, color: '#64748b' }}>{r.session_year}</span>
+                <span style={{ fontSize: 12, color: 'var(--muted)' }}>{r.session_year}</span>
               </div>
-              <div style={{ fontWeight: 700, fontSize: 14 }}>{r.title}</div>
-              <p style={{ fontSize: 13, color: '#475569', margin: '6px 0 10px' }}>{r.description}</p>
-              <div style={{ fontSize: 12, color: '#64748b' }}>
+              <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text)' }}>{r.title}</div>
+              <p style={{ fontSize: 13, color: 'var(--muted)', margin: '6px 0 10px' }}>{r.description}</p>
+              <div style={{ fontSize: 12, color: 'var(--muted)' }}>
                 Published by {r.published_by} · {r.semester}
               </div>
             </div>

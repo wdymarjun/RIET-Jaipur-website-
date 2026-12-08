@@ -1,4 +1,60 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
+
+/**
+ * Shared authentic RIET crest emblem:
+ * - Outer gear ring uses the exact supplied /gear.webp image rotating continuously & slowly.
+ * - Inner circular seal matches the original RIET banner emblem and stays stationary/upright.
+ */
+export function RietOriginalCrest({ className = '' }) {
+  const uid = useId().replace(/:/g, '');
+  const clipId = `rietInnerClip-${uid}`;
+
+  return (
+    <div className={`riet-original-crest ${className}`.trim()} aria-hidden="true">
+      <img src="/gear.webp" alt="" className="hero-crest-gear" />
+      <svg viewBox="0 0 200 200" className="hero-crest-inner">
+        <defs>
+          <clipPath id={clipId}>
+            <circle cx="100" cy="100" r="62.5" />
+          </clipPath>
+        </defs>
+        <circle
+          cx="100"
+          cy="100"
+          r="63"
+          fill="rgba(255, 240, 232, 0.14)"
+          stroke="rgba(35, 22, 22, 0.78)"
+          strokeWidth="2.5"
+        />
+        <g clipPath={`url(#${clipId})`}>
+          <path d="M 35,71 Q 100,90 165,71" fill="none" stroke="rgba(45, 34, 34, 0.85)" strokeWidth="2.8" />
+          <path d="M 35,129 Q 100,110 165,129" fill="none" stroke="rgba(45, 34, 34, 0.85)" strokeWidth="2.8" />
+          <path d="M 86,65 Q 100,72 114,65 L 110,72 Q 100,77 90,72 Z" fill="#b42025" />
+          <path d="M 94,65 Q 100,59 106,65" fill="none" stroke="#b42025" strokeWidth="1.6" />
+          <path d="M 100,46 C 104.5,53 104.5,59.5 100,62.5 C 95.5,59.5 95.5,53 100,46 Z" fill="#d94e1f" />
+          <text
+            x="100"
+            y="112"
+            textAnchor="middle"
+            fill="#b42025"
+            fontFamily="Inter, Arial, sans-serif"
+            fontWeight="800"
+            fontSize="35"
+            letterSpacing="2"
+          >
+            RIET
+          </text>
+          <g transform="translate(100, 142)" fill="none" stroke="#b42025" strokeWidth="1.8">
+            <ellipse rx="14" ry="5.5" transform="rotate(0)" />
+            <ellipse rx="14" ry="5.5" transform="rotate(60)" />
+            <ellipse rx="14" ry="5.5" transform="rotate(-60)" />
+            <circle cx="0" cy="0" r="2.6" fill="#b42025" stroke="none" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
 
 /**
  * Top Masthead using the exact uploaded original RIET Jaipur banner image

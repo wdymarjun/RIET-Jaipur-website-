@@ -60,18 +60,19 @@ export default function App() {
 
   const loadBootstrapData = useCallback(async () => {
     try {
-      const [deptRes, progRes, noticeRes, eventRes, placeRes] = await Promise.all([
+      const results = await Promise.allSettled([
         apiRequest('/academics/departments'),
         apiRequest('/academics/programs'),
         apiRequest('/campus/notices'),
         apiRequest('/campus/events'),
         apiRequest('/placements/overview'),
       ]);
-      setDepartments(deptRes.data);
-      setPrograms(progRes.data);
-      setNotices(noticeRes.data);
-      setEvents(eventRes.data);
-      setPlacementOverview(placeRes.data);
+      const [deptRes, progRes, noticeRes, eventRes, placeRes] = results;
+      if (deptRes.status === 'fulfilled') setDepartments(deptRes.value.data);
+      if (progRes.status === 'fulfilled') setPrograms(progRes.value.data);
+      if (noticeRes.status === 'fulfilled') setNotices(noticeRes.value.data);
+      if (eventRes.status === 'fulfilled') setEvents(eventRes.value.data);
+      if (placeRes.status === 'fulfilled') setPlacementOverview(placeRes.value.data);
     } catch (err) {
       console.error('Failed to bootstrap RIET data:', err);
     }
