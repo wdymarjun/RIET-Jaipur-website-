@@ -698,3 +698,313 @@ label.field-label {
   }
   .pre-reveal { opacity: 1; transform: none; }
 }
+
+/* ============================================================================
+   RIET ORIGINAL GEAR LOGO ANIMATIONS, SPELL-BY-SPELL REVEAL & RANDOM CLIPS
+   ============================================================================ */
+
+/* Gear & Circular Iris Opening Animation */
+.riet-gear-svg {
+  display: block;
+  filter: drop-shadow(0 6px 14px rgba(185, 28, 28, 0.22));
+}
+.riet-gear-wheel {
+  transform-origin: 100px 100px;
+  animation: gearSpinLock 1.25s var(--ease-expo) both;
+}
+.riet-iris-circle {
+  transform-origin: 100px 100px;
+  animation: irisOpenCircle 820ms var(--ease-expo) 120ms both;
+}
+.riet-emblem-pop {
+  transform-origin: center;
+  animation: emblemPop 520ms var(--ease-spring) 420ms both;
+}
+.riet-inner-letters {
+  animation: fadeSlideUp 500ms var(--ease-expo) 360ms both;
+}
+@keyframes gearSpinLock {
+  0% { transform: rotate(-110deg) scale(0.45); opacity: 0; }
+  65% { transform: rotate(8deg) scale(1.04); opacity: 1; }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes irisOpenCircle {
+  0% { transform: scale(0.02); }
+  100% { transform: scale(1); }
+}
+@keyframes emblemPop {
+  0% { opacity: 0; transform: scale(0.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Header Brand Lockup (Inspired by Original RIET Banner) */
+.riet-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+.riet-lockup-crest {
+  transition: transform 280ms var(--ease-spring);
+}
+.riet-lockup:hover .riet-lockup-crest {
+  transform: rotate(15deg) scale(1.06);
+}
+.riet-spell-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  color: #0f172a;
+  letter-spacing: 0.02em;
+}
+.riet-spell-char {
+  display: inline-block;
+  animation-duration: 540ms;
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-expo);
+}
+.riet-lockup-divider {
+  width: 2px;
+  height: 36px;
+  background: #0f172a;
+  opacity: 0.75;
+}
+.riet-lockup-text {
+  max-width: 340px;
+}
+.riet-lockup-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #0b192c;
+  line-height: 1.25;
+}
+.riet-lockup-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.25;
+  margin-top: 2px;
+}
+.riet-seals-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 4px;
+}
+.seal-25yr {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #b45309, #fbbf24, #92400e);
+  color: #1c1917;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.25);
+}
+.seal-reap {
+  display: inline-flex;
+  align-items: center;
+  background: radial-gradient(circle at 30% 30%, #dc2626, #7f1d1d);
+  color: #fde68a;
+  border: 1.5px solid #f59e0b;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 960px) {
+  .riet-lockup-divider, .riet-lockup-text { display: none; }
+}
+
+/* Full-Screen Cinematic Opening Intro */
+.riet-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: radial-gradient(circle at 50% 45%, #172554 0%, #091526 55%, #030712 100%);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  animation: introFadeIn 280ms ease both;
+}
+@keyframes introFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.riet-intro-stage {
+  position: relative;
+  text-align: center;
+  max-width: 680px;
+  width: 100%;
+  padding: 36px 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 25, 44, 0.65);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.5);
+}
+.riet-intro-ring-halo {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  width: 190px;
+  height: 190px;
+  transform: translate(-50%, -20%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.45), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+.riet-intro-crest-wrap {
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+.riet-intro-spell-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(52px, 9vw, 84px);
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 8px 30px rgba(185, 28, 28, 0.5);
+}
+.riet-intro-letter {
+  display: inline-block;
+  animation-duration: 620ms;
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-expo);
+}
+.riet-intro-sub {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fde68a;
+  animation: fadeSlideUp 600ms var(--ease-expo) 1.2s both;
+}
+.riet-intro-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  animation: fadeSlideUp 600ms var(--ease-expo) 1.45s both;
+}
+.riet-intro-skip {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Random Clip-Path Motion Reel */
+.clip-reel-shell {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 14px 34px rgba(11, 25, 44, 0.12);
+  background: #0b192c;
+}
+.clip-reel-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #0b192c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.clip-dot-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+.clip-dot-btn.is-active {
+  background: #fbbf24;
+  color: #0b192c;
+  border-color: #fbbf24;
+}
+.clip-reel-stage {
+  padding: 26px 24px;
+  animation-duration: 720ms;
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-expo);
+}
+.clip-reel-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+@media (max-width: 780px) {
+  .clip-reel-grid { grid-template-columns: 1fr; }
+}
+.clip-reel-statbox {
+  background: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+/* 8 Randomized Geometric Clip-Path Transitions */
+.clip-iris { animation-name: clipIrisAnim; }
+@keyframes clipIrisAnim {
+  from { clip-path: circle(0% at 50% 50%); opacity: 0.2; }
+  to { clip-path: circle(130% at 50% 50%); opacity: 1; }
+}
+.clip-diagonal { animation-name: clipDiagAnim; }
+@keyframes clipDiagAnim {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); opacity: 0.2; }
+  to { clip-path: polygon(0 0, 125% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+.clip-diamond { animation-name: clipDiamondAnim; }
+@keyframes clipDiamondAnim {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); opacity: 0.2; }
+  to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); opacity: 1; }
+}
+.clip-shutter-v { animation-name: clipShutterVAnim; }
+@keyframes clipShutterVAnim {
+  from { clip-path: inset(50% 0 50% 0); opacity: 0.2; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.clip-shutter-h { animation-name: clipShutterHAnim; }
+@keyframes clipShutterHAnim {
+  from { clip-path: inset(0 50% 0 50%); opacity: 0.2; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+.clip-corner { animation-name: clipCornerAnim; }
+@keyframes clipCornerAnim {
+  from { clip-path: polygon(0 0, 0 0, 0 0); opacity: 0.2; }
+  to { clip-path: polygon(0 0, 220% 0, 0 220%); opacity: 1; }
+}
+.clip-hex { animation-name: clipHexAnim; }
+@keyframes clipHexAnim {
+  from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); opacity: 0.2; }
+  to { clip-path: polygon(25% -40%, 75% -40%, 145% 50%, 75% 140%, 25% 140%, -45% 50%); opacity: 1; }
+}
+.clip-skew { animation-name: clipSkewAnim; }
+@keyframes clipSkewAnim {
+  from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); transform: translateY(14px); opacity: 0; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: translateY(0); opacity: 1; }
+}

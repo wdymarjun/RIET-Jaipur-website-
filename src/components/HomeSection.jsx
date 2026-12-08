@@ -8,6 +8,7 @@ import {
   SpotlightCard,
   StripePipelineStory,
 } from './MotionPrimitives';
+import { RandomClipShowcase } from './RietCrestLogo';
 
 export default function HomeSection({ notices, events, placementOverview, onNavigate }) {
   const [form, setForm] = useState({
@@ -192,6 +193,9 @@ export default function HomeSection({ notices, events, placementOverview, onNavi
           </form>
         </div>
       </section>
+
+      {/* Random Clip-Path Motion Showcase Reel */}
+      <RandomClipShowcase onNavigate={onNavigate} />
 
       {/* Stripe-Style Interactive System Storytelling Diagram */}
       <StripePipelineStory onNavigate={onNavigate} />

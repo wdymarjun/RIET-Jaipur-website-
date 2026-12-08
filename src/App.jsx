@@ -14,6 +14,7 @@ import FeesDegreeSection from './components/FeesDegreeSection';
 import SupportSection from './components/SupportSection';
 import AdminDashboardSection from './components/AdminDashboardSection';
 import { ScrollProgressBar } from './components/MotionPrimitives';
+import { RietHeaderLockup, RietLogoIntroOverlay, pickRandomClip } from './components/RietCrestLogo';
 
 const TABS = [
   { id: 'home', label: 'Campus Home', icon: Home },
@@ -28,8 +29,20 @@ const TABS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [tabClipClass, setTabClipClass] = useState('clip-iris');
   const [user, setUser] = useState(() => getStoredUser());
   const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showIntroOverlay, setShowIntroOverlay] = useState(() => !sessionStorage.getItem('riet_intro_seen'));
+
+  function closeIntro() {
+    sessionStorage.setItem('riet_intro_seen', '1');
+    setShowIntroOverlay(false);
+  }
+
+  function navigateWithClip(tabId) {
+    setTabClipClass((prev) => pickRandomClip(prev));
+    setActiveTab(tabId);
+  }
 
   const [departments, setDepartments] = useState([]);
   const [programs, setPrograms] = useState([]);
@@ -96,13 +109,10 @@ export default function App() {
       <header className="site-header">
         <div className="container">
           <div className="header-top">
-            <div className="brand" onClick={() => setActiveTab('home')}>
-              <div className="brand-crest">RIET</div>
-              <div>
-                <h1 className="brand-title">RIET JAIPUR</h1>
-                <p className="brand-sub">Rajasthan Institute of Engineering & Technology · Est. 2000 · RTU Affiliated</p>
-              </div>
-            </div>
+            <RietHeaderLockup
+              onNavigateHome={() => navigateWithClip('home')}
+              onReplayIntro={() => setShowIntroOverlay(true)}
+            />
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {user ? (
@@ -129,7 +139,7 @@ export default function App() {
                 <button
                   key={t.id}
                   className={`nav-tab ${activeTab === t.id ? 'active' : ''}`}
-                  onClick={() => setActiveTab(t.id)}
+                  onClick={() => navigateWithClip(t.id)}
                 >
                   <Icon size={15} />
                   {t.label}
@@ -164,13 +174,13 @@ export default function App() {
 
       {/* Active Section Viewport with Choreographed Stage Entrance */}
       <main className="container main-content">
-        <div key={activeTab} className="tab-stage">
+        <div key={activeTab} className={`tab-stage ${tabClipClass}`}>
           {activeTab === 'home' && (
             <HomeSection
               notices={notices}
               events={events}
               placementOverview={placementOverview}
-              onNavigate={setActiveTab}
+              onNavigate={navigateWithClip}
             />
           )}
           {activeTab === 'academics' && (
@@ -236,6 +246,8 @@ export default function App() {
           departments={departments}
         />
       )}
+
+      <RietLogoIntroOverlay open={showIntroOverlay} onClose={closeIntro} />
     </div>
   );
 }
